@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { Graph } from "@phosphor-icons/react";
 import { certs, facts, me, principles, projects, skills, timeline } from "../content";
 import { usePrefs } from "../prefs";
-import RouteGraph from "../components/RouteGraph";
+import SemestreDemo from "../components/SemestreDemo";
 import { Arrow, Button, Chip, CopyEmail, CountUp, Reveal, SectionHead, Shot } from "../components/ui";
 
 const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
@@ -69,7 +69,7 @@ function Hero() {
       </div>
 
       <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.9, ease }}>
-        <RouteGraph />
+        <SemestreDemo />
       </motion.div>
     </section>
   );
@@ -156,9 +156,9 @@ function Work() {
   const { t } = usePrefs();
   const featured = projects.filter((p) => p.featured);
   const [lead, second] = featured;
-  const udemaps = bySlug.udemaps;
+  const semestre = bySlug["mi-semestre"];
   // Los dos primeros acompañan a UdeMaps en el bento; el resto va en tarjetas grandes al final.
-  const others = featured.filter((p) => ![lead, second, udemaps].includes(p));
+  const others = featured.filter((p) => ![lead, second, semestre].includes(p));
   const side = others.slice(0, 2);
   const extra = others.slice(2);
   const rest = projects.filter((p) => !p.featured);
@@ -176,16 +176,23 @@ function Work() {
         <BigCard p={second} label={t(second.label)} flip />
       </div>
 
-      {/* Bento: UdeMaps alto con su mapa, los otros dos apilados. */}
+      {/* Bento: Mi Semestre alto con sus pantallas, los otros dos apilados. */}
       <div className="mt-4 grid grid-cols-1 gap-4 sm:mt-6 sm:gap-6 lg:grid-cols-[1.15fr_1fr]">
         <Reveal className="h-full">
           <article className="group relative flex h-full flex-col rounded-[20px] border border-line bg-surface p-5 transition-[border-color] duration-300 hover:border-ink-faint sm:p-8">
-            <div className="hidden rounded-xl bg-paper p-3 ring-1 ring-line sm:block"><RouteGraph mini /></div>
-            <p className="sm:mt-6 text-sm text-ink-faint">{t(udemaps.kind)}</p>
-            <h3 className="mt-1 font-wide text-3xl font-extrabold tracking-[-0.03em]"><CaseLink p={udemaps}>{udemaps.name}</CaseLink></h3>
-            <p className="mt-3 flex-1 leading-relaxed text-ink-soft">{t(udemaps.tagline)}</p>
-            <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-5">{udemaps.stack.map((s) => <Chip key={s}>{s}</Chip>)}</div>
-            <ExtLinks p={udemaps} className="mt-6" />
+            <div className="grid grid-cols-[1.4fr_1fr] gap-3">
+              <div className="overflow-hidden rounded-xl"><Shot src={semestre.image} alt={semestre.name} className="transition-transform duration-700 group-hover:scale-[1.02]" /></div>
+              <div className="grid gap-3">
+                {(semestre.gallery ?? []).slice(0, 2).map((src) => (
+                  <div key={src} className="overflow-hidden rounded-xl"><Shot src={src} alt="" /></div>
+                ))}
+              </div>
+            </div>
+            <p className="mt-5 text-sm font-semibold text-accent sm:mt-6">{t(semestre.label)}</p>
+            <h3 className="mt-1 font-wide text-3xl font-extrabold tracking-[-0.03em]"><CaseLink p={semestre}>{semestre.name}</CaseLink></h3>
+            <p className="mt-3 flex-1 leading-relaxed text-ink-soft">{t(semestre.tagline)}</p>
+            <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-5">{semestre.stack.slice(0, 6).map((s) => <Chip key={s}>{s}</Chip>)}</div>
+            <ExtLinks p={semestre} className="mt-6" />
           </article>
         </Reveal>
         <div className="grid gap-4 sm:gap-6 lg:grid-rows-2">

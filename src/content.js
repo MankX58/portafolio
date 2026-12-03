@@ -23,11 +23,11 @@ export const me = {
   },
   about: {
     es: [
-      "Empecé a programar en 2021 haciendo páginas para mí. Hoy estudio Ingeniería de Sistemas en la Universidad de Medellín, y casi todo lo que construyo nace de un problema que tengo cerca: el Excel de un negocio, mis notas del semestre, las calles que camino en la ciudad.",
+      "Empecé a programar en 2021 haciendo páginas para mí. Hoy estudio Ingeniería de Sistemas en la Universidad de Medellín, y casi todo lo que construyo nace de un problema que tengo cerca: el Excel de un negocio, mis notas del semestre, las asesorías de la universidad.",
       "También enseño. Explicarle un ciclo for a alguien que lo ve por primera vez me obligó a entender de verdad lo que hago, y me dejó una costumbre: escribir código que otra persona pueda leer sin mí al lado.",
     ],
     en: [
-      "I started coding in 2021, building pages for myself. Today I study Systems Engineering at Universidad de Medellín, and almost everything I build starts with a problem close to me: a business's spreadsheet, my own grades, the streets I walk in the city.",
+      "I started coding in 2021, building pages for myself. Today I study Systems Engineering at Universidad de Medellín, and almost everything I build starts with a problem close to me: a business's spreadsheet, my own grades, my university's tutoring.",
       "I also teach. Explaining a for loop to someone seeing it for the first time forced me to truly understand what I do, and left me with a habit: writing code another person can read without me next to them.",
     ],
   },
@@ -113,6 +113,7 @@ export const projects = [
     },
     image: "/shots/dilo.png",
     thumb: "/shots/dilo-thumb.jpg",
+    live: "https://dilo-con-hechos.vercel.app",
     repo: "https://github.com/MankX58/Dilo-Con-Hechos",
     stack: ["React 18", "TypeScript", "Vite", "Google Gemini API", "Vercel Functions", "Zod", "Vitest", "Service Worker"],
     metrics: [
@@ -324,59 +325,6 @@ export const projects = [
         ["One row per user with JSONB columns", "Schedule, grades, exams and absences load in a single query. For data that's always loaded together, that's simpler than six joined tables."],
         ["The session is checked on the server", "Server Actions read the Better Auth session before touching the database: each user can only read and write their own data."],
         ["Started fast with AI, then made it mine", "I generated the first UI skeleton with v0 and then iterated the logic by hand: absences, grades, multi-day courses and the mobile version."],
-      ],
-    },
-  },
-  {
-    slug: "udemaps",
-    featured: true,
-    name: "UdeMaps",
-    year: "2026",
-    kind: { es: "Algoritmos, proyecto final de ADA", en: "Algorithms, final project" },
-    tagline: {
-      es: "Rutas en Medellín que no solo buscan la más corta, sino la más segura. Dijkstra y A* escritos desde cero sobre 68.750 calles.",
-      en: "Routes across Medellín that look for the safest path, not just the shortest. Dijkstra and A* written from scratch over 68,750 streets.",
-    },
-    image: null,
-    live: "https://practica-ada-udem.streamlit.app",
-    repo: "https://github.com/MankX58/PracticaADA",
-    stack: ["Python", "Streamlit", "Folium", "Leaflet.js", "Open-Meteo API"],
-    metrics: [
-      { value: "68.750", label: { es: "aristas en el grafo", en: "graph edges" } },
-      { value: "2", label: { es: "algoritmos propios", en: "hand-written algorithms" } },
-      { value: "60fps", label: { es: "animación del recorrido", en: "search animation" } },
-      { value: "51", label: { es: "commits", en: "commits" } },
-    ],
-    problem: {
-      es: "Las apps de mapas optimizan distancia o tiempo. En Medellín, para mucha gente la pregunta real es otra: ¿por dónde camino sin exponerme a acoso o inseguridad?",
-      en: "Map apps optimize for distance or time. In Medellín, for many people the real question is different: which way can I walk without being exposed to harassment or danger?",
-    },
-    built: {
-      es: [
-        "Dijkstra y A* implementados a mano con lista de adyacencia y cola de prioridad propia; A* usa la distancia de Haversine como heurística.",
-        "Costo paramétrico: Costo = α·Distancia + β·Riesgo, ajustable desde la interfaz.",
-        "Clima en vivo con Open-Meteo: si llueve en Medellín, β se duplica y las rutas cambian en tiempo real.",
-        "Rutas con varias paradas encadenando tramos, sin disparar el uso de memoria.",
-        "Mapa de calor del riesgo en toda la ciudad.",
-      ],
-      en: [
-        "Dijkstra and A* implemented by hand with an adjacency list and my own priority queue; A* uses Haversine distance as its heuristic.",
-        "Parametric cost: Cost = α·Distance + β·Risk, tunable from the UI.",
-        "Live weather from Open-Meteo: if it rains in Medellín, β doubles and routes change in real time.",
-        "Multi-stop routes by chaining segments, without blowing up memory usage.",
-        "A city-wide risk heat map.",
-      ],
-    },
-    decisions: {
-      es: [
-        ["La animación vive en un iframe con Leaflet", "Streamlit vuelve a renderizar todo en cada cambio; aislar la animación la llevó a 60fps."],
-        ["Depurar el núcleo, no el síntoma", "Una variable 'actual' se sobrescribía dentro del bucle principal del grafo. El arreglo fue de una línea en grafo.py; encontrarlo exigió seguir el algoritmo paso a paso."],
-        ["El código como paquete, no como script", "app/grafo.py, datos.py y animacion.py separan algoritmo, datos y presentación."],
-      ],
-      en: [
-        ["The animation lives in an iframe with Leaflet", "Streamlit re-renders everything on each change; isolating the animation got it to 60fps."],
-        ["Debug the core, not the symptom", "A 'current' variable was being overwritten inside the graph's main loop. The fix was one line in grafo.py; finding it meant tracing the algorithm step by step."],
-        ["Code as a package, not a script", "app/grafo.py, datos.py and animacion.py keep algorithm, data and presentation apart."],
       ],
     },
   },
@@ -598,14 +546,13 @@ export const skills = [
     ["Drizzle ORM / SQL", ["mi-semestre", "mercado-viva"]],
     ["Auth0 / Better Auth / OAuth", ["esman-parfum", "blissens", "permanece", "mi-semestre", "vitania", "chatbot-ia"]],
     ["Pagos (Wompi)", ["esman-parfum"]],
-    ["APIs de IA (Gemini, DeepSeek) y REST", ["dilo-con-hechos", "chatbot-ia", "udemaps"]],
+    ["APIs de IA (Gemini, DeepSeek) y REST", ["dilo-con-hechos", "chatbot-ia"]],
     ["ETL y datos desde Excel (pandas)", ["blissens", "esman-parfum"]],
   ] },
   { group: { es: "Fundamentos", en: "Fundamentals" }, items: [
-    ["Python", ["udemaps", "blissens"]],
+    ["Python", ["blissens"]],
     ["Pruebas automatizadas (Vitest, pytest)", ["dilo-con-hechos", "blissens", "esman-parfum"]],
-    ["Algoritmos y grafos", ["udemaps"]],
-    ["Git y despliegue (Vercel)", ["esman-parfum", "permanece", "udemaps", "vitania", "chatbot-ia"]],
+    ["Git y despliegue (Vercel)", ["esman-parfum", "permanece", "dilo-con-hechos", "blissens", "vitania", "chatbot-ia"]],
   ] },
 ];
 
@@ -682,16 +629,19 @@ export const timeline = [
 
 export const certs = [
   { name: "Code in Place, Enseñanza y Mentoría de Programación con Python (mentor, 24 h)", by: "Stanford × Universidad de los Andes", year: "2025", url: "https://wallet.xertify.co/certificates/CB45FD38A004?v=183ac637-3856-4528-b8d1-204da9913d21" },
-  { name: "React.js Avanzado, React Router y React Testing Library", by: "Platzi", year: "2026", url: "https://platzi.com/@manuelguvi500/" },
+  { name: "React.js Avanzado", by: "Platzi", year: "2026", url: "https://platzi.com/p/manuelguvi500/curso/11223-react-avanzado/diploma/detalle/" },
+  { name: "React.js: Navegación con React Router", by: "Platzi", year: "2026", url: "https://platzi.com/p/manuelguvi500/curso/3468-react-router/diploma/detalle/" },
+  { name: "React Testing Library", by: "Platzi", year: "2026", url: "https://platzi.com/p/manuelguvi500/curso/11224-react-testing-library/diploma/detalle/" },
   { name: "AWS Well-Architected Foundations", by: "AWS Training & Certification", year: "2026" },
-  { name: "Upper Intermediate English B2", by: "Platzi English Academy", year: "2026", url: "https://platzi.com/@manuelguvi500/" },
-  { name: "Python Orientado a Objetos", by: "Platzi", year: "2026", url: "https://platzi.com/@manuelguvi500/" },
+  { name: "Upper Intermediate English B2 (ruta completa)", by: "Platzi English Academy", year: "2026", url: "https://platzi.com/p/manuelguvi500/ruta/12051-intermediate-core2/diploma/detalle/" },
+  { name: "Python Orientado a Objetos", by: "Platzi", year: "2026", url: "https://platzi.com/p/manuelguvi500/" },
   { name: "Programación con JavaScript", by: "Meta, Coursera", year: "2024", url: "https://coursera.org/verify/OJ0115L9DI50" },
   { name: "Introducción al desarrollo web: HTML y CSS (1 y 2)", by: "Google", year: "2024" },
-  { name: "Curso Práctico de JavaScript y Tailwind CSS", by: "Platzi", year: "2024", url: "https://platzi.com/@manuelguvi500/" },
+  { name: "Curso Práctico de JavaScript y Tailwind CSS", by: "Platzi", year: "2024", url: "https://platzi.com/p/manuelguvi500/" },
   { name: "Programación Básica", by: "Platzi × APPS.CO (MinTIC)", year: "2023" },
   { name: "Gestión de datos en Excel con SQL básico (90 h)", by: "Cencala", year: "2023" },
-  { name: "Comunicación Asertiva y Liderazgo Empresarial", by: "Platzi", year: "2026", url: "https://platzi.com/@manuelguvi500/" },
+  { name: "Comunicación Asertiva", by: "Platzi", year: "2026", url: "https://platzi.com/p/manuelguvi500/curso/12062-comunicacion-asertiva/diploma/detalle/" },
+  { name: "Liderazgo Empresarial", by: "Platzi", year: "2026", url: "https://platzi.com/p/manuelguvi500/curso/1446-liderazgo-empresarial/diploma/detalle/" },
   { name: "Developing Interpersonal Skills", by: "IBM, Coursera", year: "2024", url: "https://coursera.org/verify/8T2B6MTJJMRP" },
   { name: "Habilidades blandas y comunicativas", by: "SENA" },
 ];

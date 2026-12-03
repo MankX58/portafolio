@@ -3,7 +3,6 @@ import { motion } from "motion/react";
 import { Link, useParams } from "react-router";
 import { me, projects } from "../content";
 import { usePrefs } from "../prefs";
-import RouteGraph from "../components/RouteGraph";
 import { Arrow, Button, Chip, Reveal, Shot } from "../components/ui";
 import NotFound from "./NotFound";
 
@@ -44,9 +43,7 @@ export default function Project() {
       </header>
 
       <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.8, ease: [0.22, 1, 0.36, 1] }} className="mt-12">
-        {p.image ? <Shot src={p.image} alt={`${p.name}: ${t({ es: "pantalla principal", en: "main screen" })}`} /> : p.slug === "udemaps" ? (
-          <div className="mx-auto max-w-2xl"><RouteGraph /></div>
-        ) : null}
+        {p.image && <Shot src={p.image} alt={`${p.name}: ${t({ es: "pantalla principal", en: "main screen" })}`} />}
       </motion.div>
 
       {p.metrics && (
