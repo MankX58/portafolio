@@ -98,9 +98,11 @@ function ExtLinks({ p, className = "" }) {
   const { t } = usePrefs();
   return (
     <div className={`relative z-10 flex flex-wrap items-center gap-x-5 text-sm ${className}`}>
-      <a href={p.live} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1.5 py-2.5 font-semibold hover:text-accent">
-        {t({ es: "Ver en vivo", en: "Live site" })} <Arrow up />
-      </a>
+      {p.live && (
+        <a href={p.live} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1.5 py-2.5 font-semibold hover:text-accent">
+          {t({ es: "Ver en vivo", en: "Live site" })} <Arrow up />
+        </a>
+      )}
       <a href={p.repo} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1.5 py-2.5 text-ink-soft hover:text-ink">
         {t({ es: "Código", en: "Code" })} <Arrow up />
       </a>
@@ -155,20 +157,23 @@ function Work() {
   const featured = projects.filter((p) => p.featured);
   const [lead, second] = featured;
   const udemaps = bySlug.udemaps;
-  const side = featured.filter((p) => ![lead, second, udemaps].includes(p));
+  // Los dos primeros acompañan a UdeMaps en el bento; el resto va en tarjetas grandes al final.
+  const others = featured.filter((p) => ![lead, second, udemaps].includes(p));
+  const side = others.slice(0, 2);
+  const extra = others.slice(2);
   const rest = projects.filter((p) => !p.featured);
 
   return (
     <section id="proyectos" className={`${wrap} py-16 sm:py-32`}>
       <SectionHead title={t({ es: "Proyectos que alguien usa", en: "Projects someone uses" })}
         kicker={t({
-          es: "Todos tienen demo pública, código abierto y un caso de estudio con el problema, lo que construí y por qué.",
-          en: "All of them have a public demo, open code and a case study with the problem, what I built and why.",
+          es: "Todos tienen código abierto y un caso de estudio con el problema, lo que construí y por qué. Los que están publicados tienen demo en vivo.",
+          en: "All of them have open code and a case study with the problem, what I built and why. The published ones have a live demo.",
         })} />
 
       <div className="grid gap-4 sm:gap-6">
-        <BigCard p={lead} label={t({ es: "En producción para un negocio real", en: "In production for a real business" })} />
-        <BigCard p={second} label={t({ es: "Mi producto: lo uso todos los días", en: "My own product: I use it daily" })} flip />
+        <BigCard p={lead} label={t(lead.label)} />
+        <BigCard p={second} label={t(second.label)} flip />
       </div>
 
       {/* Bento: UdeMaps alto con su mapa, los otros dos apilados. */}
@@ -201,6 +206,14 @@ function Work() {
           ))}
         </div>
       </div>
+
+      {extra.length > 0 && (
+        <div className="mt-4 grid gap-4 sm:mt-6 sm:gap-6">
+          {extra.map((p, i) => (
+            <BigCard key={p.slug} p={p} label={p.label ? t(p.label) : t(p.kind)} flip={i % 2 === 0} />
+          ))}
+        </div>
+      )}
 
       <Reveal className="mt-12 sm:mt-16">
         <h3 className="mb-2 font-wide text-xl font-bold">{t({ es: "Más casos de estudio", en: "More case studies" })}</h3>

@@ -7,7 +7,7 @@ export const me = {
   github: "https://github.com/MankX58",
   linkedin: "https://www.linkedin.com/in/manuel-gutierrez-villegas-80616a264",
   cv: { es: "/cv/CV-Manuel-Gutierrez-ES.pdf", en: "/cv/CV-Manuel-Gutierrez-EN.pdf" },
-  role: { es: "Desarrollador Front-end", en: "Front-end Developer" },
+  role: { es: "Desarrollador Web Full-stack", en: "Full-stack Web Developer" },
   location: { es: "Medellín, Colombia (UTC-5)", en: "Medellín, Colombia (UTC-5)" },
   status: {
     es: "Disponible para práctica o rol junior, remoto o híbrido",
@@ -18,8 +18,8 @@ export const me = {
     en: ["I build software", "people actually use."],
   },
   intro: {
-    es: "Front-end con React, Next.js y TypeScript. Mantengo una tienda en producción y enseño programación en la Universidad de Medellín.",
-    en: "Front-end developer with React, Next.js and TypeScript. I maintain a production store and teach programming at Universidad de Medellín.",
+    es: "Full-stack con enfoque front-end: React, Next.js, TypeScript, Node.js y Python. Mantengo una tienda en producción, construyo herramientas con IA para retos reales y enseño programación en la Universidad de Medellín.",
+    en: "Full-stack developer with a front-end focus: React, Next.js, TypeScript, Node.js and Python. I maintain a production store, build AI tools for real challenges and teach programming at Universidad de Medellín.",
   },
   about: {
     es: [
@@ -38,7 +38,7 @@ export const facts = [
   { value: 2021, kind: "year", label: { es: "programando por mi cuenta", en: "coding on my own since" } },
   { value: 7, label: { es: "apps desplegadas con URL pública", en: "apps deployed with a public URL" } },
   { value: 1, label: { es: "tienda en producción con pagos reales", en: "production store with real payments" } },
-  { value: "B2", label: { es: "de inglés, leo documentación a diario", en: "English, I read docs daily" } },
+  { value: "B2", label: { es: "de inglés certificado, leo documentación a diario", en: "certified English, I read docs daily" } },
 ];
 
 // featured: aparece grande en la portada. Todos tienen página propia en /proyectos/:slug.
@@ -46,9 +46,10 @@ export const projects = [
   {
     slug: "esman-parfum",
     featured: true,
+    label: { es: "Freelance: en producción para un negocio real", en: "Freelance: in production for a real business" },
     name: "Ésman Parfum",
     year: "2026",
-    kind: { es: "E-commerce en producción, negocio real", en: "Production e-commerce, real business" },
+    kind: { es: "Freelance, e-commerce en producción", en: "Freelance, production e-commerce" },
     tagline: {
       es: "Tienda de perfumes con pagos en línea y un panel que reemplazó el Excel de contabilidad del dueño.",
       en: "Perfume store with online payments and an admin panel that replaced the owner's accounting spreadsheet.",
@@ -100,8 +101,175 @@ export const projects = [
     },
   },
   {
+    slug: "dilo-con-hechos",
+    featured: true,
+    label: { es: "Reto Expl-AI-n 2026 × Universidad de Medellín", en: "Expl-AI-n 2026 challenge × Universidad de Medellín" },
+    name: "Dilo con Hechos",
+    year: "2026",
+    kind: { es: "IA aplicada a la empleabilidad", en: "AI applied to employability" },
+    tagline: {
+      es: "Un tutor con IA que enseña a jóvenes de Antioquia a convertir su experiencia en logros para la hoja de vida y a defenderlos en una entrevista. Si la IA se cae, la app sigue funcionando.",
+      en: "An AI tutor that teaches young people in Antioquia to turn their experience into résumé achievements and defend them in an interview. If the AI goes down, the app keeps working.",
+    },
+    image: "/shots/dilo.png",
+    thumb: "/shots/dilo-thumb.jpg",
+    repo: "https://github.com/MankX58/Dilo-Con-Hechos",
+    stack: ["React 18", "TypeScript", "Vite", "Google Gemini API", "Vercel Functions", "Zod", "Vitest", "Service Worker"],
+    metrics: [
+      { value: "5", label: { es: "etapas: diagnóstico a resultado", en: "stages: diagnosis to result" } },
+      { value: "24", label: { es: "vacantes de práctica en Antioquia", en: "practice job posts in Antioquia" } },
+      { value: "31", label: { es: "pruebas con Vitest", en: "Vitest tests" } },
+      { value: "0", label: { es: "claves de IA en el navegador", en: "AI keys in the browser" } },
+    ],
+    problem: {
+      es: "Muchas personas en Antioquia tienen experiencia real (la tienda, la finca, el cuidado de alguien, el barrio) pero en la hoja de vida escriben «atendía clientes» y en la entrevista no saben contarlo. El reto Antioquia sin brechas pedía una herramienta con IA que enseñara una competencia concreta y midiera si la persona mejoró.",
+      en: "Many people in Antioquia have real experience (the family shop, the farm, caring for someone, the neighborhood), but on their résumé they write 'served customers' and in interviews they can't tell the story. The Antioquia sin brechas challenge asked for an AI tool that teaches one concrete skill and measures whether the person improved.",
+    },
+    built: {
+      es: [
+        "Recorrido completo: diagnóstico (línea base), taller de logros, entrevista con método STAR, prueba final sin ayuda y resultado con el antes y el después.",
+        "El tutor nunca escribe el logro por la persona: le hace preguntas sobre su propio texto para sacar cifras, lugar y resultado, y le da retroalimentación.",
+        "Entrevista con una pregunta construida sobre el logro que la persona acaba de escribir, con la respuesta partida en S / T / A / R.",
+        "Accesibilidad: letra grande, alto contraste, escuchar al tutor y dictar por voz. Funciona sin internet después de la primera visita.",
+        "24 vacantes de práctica en 9 sectores y 16 municipios, y al final rutas reales de empleo (SPE, APE del SENA, Comfama, Comfenalco).",
+      ],
+      en: [
+        "A full journey: diagnosis (baseline), achievements workshop, STAR interview, an unassisted final test and a before/after result.",
+        "The tutor never writes the achievement for the person: it asks questions about their own text to draw out numbers, place and outcome, and gives feedback.",
+        "Interview with a question built on the achievement the person just wrote, with the answer split into S / T / A / R.",
+        "Accessibility: large text, high contrast, listen to the tutor and dictate by voice. Works offline after the first visit.",
+        "24 practice job posts across 9 sectors and 16 towns, plus real job-search channels at the end (SPE, SENA's APE, Comfama, Comfenalco).",
+      ],
+    },
+    decisions: {
+      es: [
+        ["La IA es una mejora, no una dependencia", "Si no hay clave, se acaba la cuota o Gemini falla, un revisor por criterios local evalúa igual y la cabecera lo dice. La app nunca se queda muda."],
+        ["Las claves solo viven en el servidor", "El navegador no envía prompts: manda el nombre de una tarea fija y los textos, validados con Zod y con tope de largo."],
+        ["Exprimir la cuota gratuita", "La función rota varias cuentas y modelos; cuando una responde 429 la pausa y pasa a la siguiente. Cada respuesta trae lo que el tutor dirá después, así una persona usa solo 5 solicitudes."],
+        ["Medir, no suponer", "La prueba final usa un caso nuevo, sin tutor ni medidor, y se evalúa con criterios fijos: así el resultado muestra aprendizaje real."],
+      ],
+      en: [
+        ["AI is an upgrade, not a dependency", "With no key, no quota left or a Gemini failure, a local rubric-based reviewer still grades and the header says so. The app never goes silent."],
+        ["Keys live only on the server", "The browser sends no prompts: just the name of a fixed task and the texts, validated with Zod and length-capped."],
+        ["Squeezing the free tier", "The function rotates several accounts and models; when one returns 429 it pauses it and moves on. Each response also carries what the tutor will say next, so one person uses only 5 requests."],
+        ["Measure, don't assume", "The final test uses a new case, with no tutor or meter, graded by fixed criteria: the result shows real learning."],
+      ],
+    },
+  },
+  {
+    slug: "blissens",
+    featured: true,
+    name: "Blissens",
+    year: "2026",
+    kind: { es: "Convocatoria ESTUD-IA, Medellín", en: "ESTUD-IA call, Medellín" },
+    tagline: {
+      es: "Panel para una clínica odontológica: lee la agenda en Excel y arma cada día la lista de pacientes por recuperar con la regla 3-7-15.",
+      en: "Dashboard for a dental clinic: it reads the Excel schedule and builds the daily list of patients to win back with the 3-7-15 rule.",
+    },
+    image: "/shots/blissens.jpg",
+    thumb: "/shots/blissens-thumb.jpg",
+    live: "https://blissens-flow.vercel.app",
+    repo: "https://github.com/MankX58/blissens",
+    stack: ["React 19", "TypeScript", "Vite", "Tailwind CSS 4", "Better Auth", "Python", "FastAPI", "pandas", "SQLite"],
+    metrics: [
+      { value: "885", label: { es: "citas procesadas por el ETL", en: "appointments processed by the ETL" } },
+      { value: "255", label: { es: "pacientes en seguimiento", en: "patients tracked" } },
+      { value: "3", label: { es: "roles con permisos propios", en: "roles with their own permissions" } },
+      { value: "90", label: { es: "pruebas en el backend", en: "backend tests" } },
+    ],
+    problem: {
+      es: "La clínica perdía pacientes que cancelaban, no volvían a un control o dejaban el tratamiento en pausa. La información estaba en los Excel del software de agenda, pero nadie tenía tiempo de cruzarla cada mañana para saber a quién llamar primero.",
+      en: "The clinic was losing patients who cancelled, skipped a check-up or paused treatment. The data was in the scheduling software's Excel exports, but nobody had time to cross-check it every morning to know whom to call first.",
+    },
+    built: {
+      es: [
+        "Lista diaria por semáforo: rojo (0 a 3 días, VIP o riesgo alto), amarillo (día 7) y verde (día 15), ordenada por urgencia, VIP, riesgo y valor del tratamiento.",
+        "Contacto en un clic: elige el guion, abre WhatsApp con el mensaje listo y registra la respuesta y el motivo.",
+        "Agenda libre calculada sola: horario de cada especialista, menos descansos, citas y vacaciones, con pacientes sugeridos para cada cupo.",
+        "Tres roles reales de la clínica (recepción, especialista y gerencia), cada uno con su inicio y solo los datos que le corresponden.",
+        "Campañas de WhatsApp por segmento e indicadores para gerencia descargables en Excel.",
+      ],
+      en: [
+        "Daily traffic-light list: red (0-3 days, VIP or high risk), yellow (day 7) and green (day 15), sorted by urgency, VIP, risk and treatment value.",
+        "One-click outreach: pick a script, open WhatsApp with the message ready and log the reply and reason.",
+        "Free slots computed automatically: each specialist's hours minus breaks, appointments and vacations, with suggested patients per slot.",
+        "Three real clinic roles (front desk, specialist and management), each with its own home and only the data it should see.",
+        "Segment-based WhatsApp campaigns and management KPIs downloadable as Excel.",
+      ],
+    },
+    decisions: {
+      es: [
+        ["El backend es la fuente de verdad", "FastAPI aplica las reglas y los permisos por rol y devuelve el panel ya recortado. El navegador no guarda datos de pacientes."],
+        ["Recargar el Excel no borra el trabajo", "El ETL conserva contactos, notas, cupos y campañas; si un paciente tiene un evento nuevo, empieza un 3-7-15 limpio y lo anterior queda como historial."],
+        ["Las reglas del negocio, escritas y probadas", "La regla 3-7-15, el riesgo y el criterio VIP están documentados en el README y cubiertos por pruebas sobre los Excel reales."],
+        ["Modo demostración", "Un interruptor oculta nombres y teléfonos para mostrar el panel sin exponer pacientes."],
+      ],
+      en: [
+        ["The backend is the source of truth", "FastAPI applies business rules and per-role permissions and returns an already-trimmed dashboard. The browser stores no patient data."],
+        ["Reloading the Excel doesn't erase work", "The ETL keeps contacts, notes, slots and campaigns; when a patient has a new event, a fresh 3-7-15 starts and the old one becomes history."],
+        ["Business rules, written down and tested", "The 3-7-15 rule, risk and VIP criteria are documented in the README and covered by tests over the real spreadsheets."],
+        ["Demo mode", "A toggle hides names and phone numbers so the dashboard can be shown without exposing patients."],
+      ],
+    },
+  },
+  {
+    slug: "permanece",
+    featured: true,
+    name: "Permanece+",
+    year: "2026",
+    kind: { es: "Full-stack, proyecto Universidad de Medellín", en: "Full-stack, Universidad de Medellín project" },
+    tagline: {
+      es: "Asesorías académicas entre estudiantes, mentores y docentes: solicitar, agendar, registrar asistencia y medir si de verdad ayudan a no desertar.",
+      en: "Academic tutoring between students, mentors and teachers: request, schedule, take attendance and measure whether it actually helps students stay.",
+    },
+    image: "/shots/permanece.jpg",
+    thumb: "/shots/permanece-thumb.jpg",
+    live: "https://permanece.vercel.app",
+    repo: "https://github.com/MankX58/permanece-",
+    stack: ["React 19", "Vite", "Express 5", "PostgreSQL (Neon)", "Auth0", "Tailwind CSS 4", "ExcelJS", "Vercel"],
+    metrics: [
+      { value: "5", label: { es: "roles: estudiante a administrador", en: "roles: student to admin" } },
+      { value: "8", label: { es: "secciones", en: "sections" } },
+      { value: "1", label: { es: "API REST propia con Express 5", en: "custom REST API with Express 5" } },
+      { value: "31", label: { es: "commits", en: "commits" } },
+    ],
+    problem: {
+      es: "En la universidad las asesorías existen, pero se coordinan por chats sueltos: el estudiante no sabe cuáles hay para su programa, el mentor no lleva registro y la coordinación no puede saber si las asesorías mejoran el promedio o reducen el riesgo de deserción.",
+      en: "Tutoring exists at the university, but it's coordinated through scattered chats: students don't know what's available for their program, mentors keep no records and coordinators can't tell whether tutoring improves grades or reduces dropout risk.",
+    },
+    built: {
+      es: [
+        "Banco de asesorías filtrado por el programa del estudiante, con cupos e inscripción.",
+        "Solicitud de asesoría cuando no hay una disponible; el mentor la acepta o propone otro horario y el estudiante confirma.",
+        "Registro de asistencia y resumen de lo trabajado al terminar, y valoración de la sesión por parte del estudiante.",
+        "Panel de coordinación con la demanda por materia y el impacto: promedio y riesgo de deserción de quienes recibieron asesorías frente a quienes no, exportable a Excel.",
+        "Calendario, notificaciones, centro de ayuda y política de privacidad con consentimiento.",
+      ],
+      en: [
+        "Tutoring catalog filtered by the student's program, with seats and sign-up.",
+        "Session requests when nothing is available; the mentor accepts or proposes another time and the student confirms.",
+        "Attendance and a summary of what was covered at the end, plus a session rating from the student.",
+        "Coordinator dashboard with demand per course and impact: GPA and dropout risk of tutored vs. non-tutored students, exportable to Excel.",
+        "Calendar, notifications, help center and a privacy policy with consent.",
+      ],
+    },
+    decisions: {
+      es: [
+        ["La API valida cada token", "Express verifica el JWT de Auth0 en cada petición y aplica el rol desde la base de datos, no desde el cliente."],
+        ["Un solo servidor para local y producción", "La función de Vercel reutiliza la misma app de Express, así lo que pruebo en local es lo que se publica."],
+        ["Impacto con cuidado", "Si un grupo tiene menos de 3 personas, el panel no muestra cifras, para no señalar a nadie."],
+      ],
+      en: [
+        ["The API validates every token", "Express verifies the Auth0 JWT on every request and applies the role from the database, not from the client."],
+        ["One server for local and production", "The Vercel function reuses the same Express app, so what I test locally is what ships."],
+        ["Careful with impact data", "If a group has fewer than 3 people, the dashboard shows no figures, so nobody is singled out."],
+      ],
+    },
+  },
+  {
     slug: "mi-semestre",
     featured: true,
+    label: { es: "Mi producto: lo uso todos los días", en: "My own product: I use it daily" },
     name: "Mi semestre",
     year: "2026",
     kind: { es: "Producto propio, lo uso a diario", en: "My own product, I use it daily" },
@@ -214,7 +382,6 @@ export const projects = [
   },
   {
     slug: "vitania",
-    featured: true,
     name: "Vitania",
     year: "2026",
     kind: { es: "Full-stack, bienestar para adultos mayores", en: "Full-stack, wellbeing for older adults" },
@@ -266,6 +433,7 @@ export const projects = [
   {
     slug: "chatbot-ia",
     featured: true,
+    label: { es: "Reto académico, trabajo en equipo", en: "Academic challenge, team project" },
     name: "Chatbot IA",
     year: "2026",
     kind: { es: "IA, reto académico Universidad de Medellín", en: "AI, Universidad de Medellín challenge" },
@@ -416,38 +584,51 @@ export const projects = [
 // Cada habilidad apunta a los proyectos donde se puede comprobar.
 export const skills = [
   { group: { es: "Front-end", en: "Front-end" }, items: [
-    ["React", ["esman-parfum", "mi-semestre", "vitania", "chatbot-ia", "mercado-viva", "mis-finanzas"]],
+    ["React", ["esman-parfum", "dilo-con-hechos", "blissens", "permanece", "mi-semestre", "vitania", "chatbot-ia", "mercado-viva", "mis-finanzas"]],
     ["Next.js (App Router, Server Actions)", ["esman-parfum", "mi-semestre"]],
-    ["TypeScript", ["esman-parfum", "mi-semestre"]],
-    ["Tailwind CSS", ["esman-parfum", "mi-semestre", "mercado-viva"]],
-    ["Accesibilidad / a11y", ["esman-parfum", "vitania"]],
+    ["TypeScript", ["esman-parfum", "dilo-con-hechos", "blissens", "mi-semestre"]],
+    ["Tailwind CSS", ["esman-parfum", "blissens", "permanece", "mi-semestre", "mercado-viva"]],
+    ["Accesibilidad / a11y", ["esman-parfum", "dilo-con-hechos", "vitania"]],
     ["SEO técnico", ["esman-parfum"]],
   ] },
   { group: { es: "Back-end y datos", en: "Back-end & data" }, items: [
-    ["Node.js / Express", ["vitania", "chatbot-ia"]],
-    ["PostgreSQL (Neon)", ["esman-parfum", "mi-semestre", "vitania", "chatbot-ia"]],
+    ["Node.js / Express", ["permanece", "vitania", "chatbot-ia"]],
+    ["Python / FastAPI", ["blissens"]],
+    ["PostgreSQL (Neon)", ["esman-parfum", "permanece", "mi-semestre", "vitania", "chatbot-ia"]],
     ["Drizzle ORM / SQL", ["mi-semestre", "mercado-viva"]],
-    ["Auth0 / Better Auth / OAuth", ["esman-parfum", "mi-semestre", "vitania", "chatbot-ia"]],
+    ["Auth0 / Better Auth / OAuth", ["esman-parfum", "blissens", "permanece", "mi-semestre", "vitania", "chatbot-ia"]],
     ["Pagos (Wompi)", ["esman-parfum"]],
-    ["APIs de IA (DeepSeek) y REST", ["chatbot-ia", "udemaps"]],
+    ["APIs de IA (Gemini, DeepSeek) y REST", ["dilo-con-hechos", "chatbot-ia", "udemaps"]],
+    ["ETL y datos desde Excel (pandas)", ["blissens", "esman-parfum"]],
   ] },
   { group: { es: "Fundamentos", en: "Fundamentals" }, items: [
-    ["Python", ["udemaps"]],
+    ["Python", ["udemaps", "blissens"]],
+    ["Pruebas automatizadas (Vitest, pytest)", ["dilo-con-hechos", "blissens", "esman-parfum"]],
     ["Algoritmos y grafos", ["udemaps"]],
-    ["Git y despliegue (Vercel)", ["esman-parfum", "udemaps", "vitania", "chatbot-ia"]],
+    ["Git y despliegue (Vercel)", ["esman-parfum", "permanece", "udemaps", "vitania", "chatbot-ia"]],
   ] },
 ];
 
 export const timeline = [
   {
     when: "2026",
-    title: { es: "Ésman Parfum en producción", en: "Ésman Parfum goes live" },
-    org: { es: "Proyecto para un negocio real", en: "Project for a real business" },
+    title: { es: "Desarrollador full-stack freelance", en: "Freelance full-stack developer" },
+    org: { es: "Ésman Parfum, e-commerce de perfumes, desde octubre de 2026", en: "Ésman Parfum, perfume e-commerce, since October 2026" },
     body: {
-      es: "Diseño, desarrollo y mantenimiento de la tienda y el panel de administración.",
-      en: "Design, development and maintenance of the store and its admin panel.",
+      es: "Diseñé, construí y mantengo en producción la tienda en línea con pagos y el panel de administración que reemplazó el Excel de contabilidad del negocio.",
+      en: "I designed, built and maintain in production the online store with payments and the admin dashboard that replaced the business's accounting spreadsheet.",
     },
     link: "/proyectos/esman-parfum",
+  },
+  {
+    when: "2026",
+    title: { es: "Retos con IA: ESTUD-IA y Expl-AI-n", en: "AI challenges: ESTUD-IA and Expl-AI-n" },
+    org: { es: "Medellín y Universidad de Medellín, noviembre de 2026", en: "Medellín and Universidad de Medellín, November 2026" },
+    body: {
+      es: "Dos soluciones en un mismo mes: Blissens, un panel para que una clínica odontológica recupere pacientes, y Dilo con Hechos, un tutor con IA de empleabilidad para jóvenes de Antioquia.",
+      en: "Two solutions in the same month: Blissens, a dashboard that helps a dental clinic win back patients, and Dilo con Hechos, an AI employability tutor for young people in Antioquia.",
+    },
+    link: "/proyectos/dilo-con-hechos",
   },
   {
     when: { es: "2026 - hoy", en: "2026 - now" },
@@ -501,12 +682,17 @@ export const timeline = [
 
 export const certs = [
   { name: "Code in Place, Enseñanza y Mentoría de Programación con Python (mentor, 24 h)", by: "Stanford × Universidad de los Andes", year: "2025", url: "https://wallet.xertify.co/certificates/CB45FD38A004?v=183ac637-3856-4528-b8d1-204da9913d21" },
-  { name: "Programación con JavaScript", by: "Meta, Coursera", year: "2024", url: "https://coursera.org/verify/OJ0115L9DI50" },
+  { name: "React.js Avanzado, React Router y React Testing Library", by: "Platzi", year: "2026", url: "https://platzi.com/@manuelguvi500/" },
   { name: "AWS Well-Architected Foundations", by: "AWS Training & Certification", year: "2026" },
+  { name: "Upper Intermediate English B2", by: "Platzi English Academy", year: "2026", url: "https://platzi.com/@manuelguvi500/" },
+  { name: "Python Orientado a Objetos", by: "Platzi", year: "2026", url: "https://platzi.com/@manuelguvi500/" },
+  { name: "Programación con JavaScript", by: "Meta, Coursera", year: "2024", url: "https://coursera.org/verify/OJ0115L9DI50" },
   { name: "Introducción al desarrollo web: HTML y CSS (1 y 2)", by: "Google", year: "2024" },
-  { name: "JavaScript, Programación Básica y Tailwind CSS", by: "Platzi" },
+  { name: "Curso Práctico de JavaScript y Tailwind CSS", by: "Platzi", year: "2024", url: "https://platzi.com/@manuelguvi500/" },
+  { name: "Programación Básica", by: "Platzi × APPS.CO (MinTIC)", year: "2023" },
+  { name: "Gestión de datos en Excel con SQL básico (90 h)", by: "Cencala", year: "2023" },
+  { name: "Comunicación Asertiva y Liderazgo Empresarial", by: "Platzi", year: "2026", url: "https://platzi.com/@manuelguvi500/" },
   { name: "Developing Interpersonal Skills", by: "IBM, Coursera", year: "2024", url: "https://coursera.org/verify/8T2B6MTJJMRP" },
-  { name: "Gestión de datos en Excel con SQL básico (90 h)", by: "Cencala" },
   { name: "Habilidades blandas y comunicativas", by: "SENA" },
 ];
 
@@ -521,8 +707,8 @@ export const principles = [
   {
     title: { es: "Despliego temprano", en: "I deploy early" },
     body: {
-      es: "Todo lo que ves aquí tiene una URL pública. Un proyecto que solo corre en mi computador todavía no existe.",
-      en: "Everything here has a public URL. A project that only runs on my laptop doesn't exist yet.",
+      es: "Casi todo lo que ves aquí tiene una URL pública y el resto tiene el código abierto. Un proyecto que solo corre en mi computador todavía no existe.",
+      en: "Almost everything here has a public URL and the rest has open code. A project that only runs on my laptop doesn't exist yet.",
     },
   },
   {

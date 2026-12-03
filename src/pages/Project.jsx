@@ -38,15 +38,15 @@ export default function Project() {
             className="mt-6 max-w-2xl text-xl leading-relaxed text-ink-soft text-pretty">{t(p.tagline)}</motion.p>
         </div>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="flex flex-wrap gap-3 lg:justify-end">
-          <Button href={p.live} target="_blank" rel="noreferrer">{t({ es: "Ver en vivo", en: "Live site" })} <Arrow up /></Button>
-          <Button href={p.repo} target="_blank" rel="noreferrer" variant="ghost">{t({ es: "Código en GitHub", en: "Code on GitHub" })} <Arrow up /></Button>
+          {p.live && <Button href={p.live} target="_blank" rel="noreferrer">{t({ es: "Ver en vivo", en: "Live site" })} <Arrow up /></Button>}
+          <Button href={p.repo} target="_blank" rel="noreferrer" variant={p.live ? "ghost" : "primary"}>{t({ es: "Código en GitHub", en: "Code on GitHub" })} <Arrow up /></Button>
         </motion.div>
       </header>
 
       <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.8, ease: [0.22, 1, 0.36, 1] }} className="mt-12">
-        {p.image ? <Shot src={p.image} alt={`${p.name}: ${t({ es: "pantalla principal", en: "main screen" })}`} /> : (
+        {p.image ? <Shot src={p.image} alt={`${p.name}: ${t({ es: "pantalla principal", en: "main screen" })}`} /> : p.slug === "udemaps" ? (
           <div className="mx-auto max-w-2xl"><RouteGraph /></div>
-        )}
+        ) : null}
       </motion.div>
 
       {p.metrics && (
