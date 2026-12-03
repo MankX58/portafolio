@@ -2,7 +2,7 @@
 
 Portafolio personal de **Manuel Gutiérrez Villegas**, desarrollador web full-stack con enfoque front-end y estudiante de Ingeniería de Sistemas en la Universidad de Medellín.
 
-**Sitio en vivo:** [portafolio-mankx-v2.vercel.app](https://portafolio-mankx-v2.vercel.app) · **GitHub:** [@MankX58](https://github.com/MankX58) · **LinkedIn:** [Manuel Gutiérrez Villegas](https://www.linkedin.com/in/manuel-gutierrez-villegas-80616a264)
+**Sitio en vivo:** [portafolio-manugv.vercel.app](https://portafolio-manugv.vercel.app) · **GitHub:** [@MankX58](https://github.com/MankX58) · **LinkedIn:** [Manuel Gutiérrez Villegas](https://www.linkedin.com/in/manuel-gutierrez-villegas-80616a264)
 
 Hecho a mano con **React 19, Vite, Tailwind CSS 4, React Router 7 y Motion**, sin plantillas.
 
