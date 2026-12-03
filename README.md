@@ -24,7 +24,7 @@ Hecho a mano con **React 19, Vite, Tailwind CSS 4, React Router 7 y Motion**, si
 | [Permanece+](https://permanece.vercel.app) | Plataforma de asesorías académicas con medición de impacto | React, Express 5, PostgreSQL, Auth0 |
 | [Mi Semestre](https://github.com/MankX58/student-planner-and-grades) | Horario, notas, exámenes y faltas de la universidad | Next.js, Drizzle ORM, Better Auth |
 | [Chatbot IA](https://github.com/MankX58/Chatbot-IA) | Soporte tecnológico universitario con IA y escalamiento a humanos | React, Vercel Functions, DeepSeek |
-| Vitania, Mercado Viva y Mis Finanzas | Proyectos full-stack y de front-end más pequeños | React, Express, Drizzle, Chart.js |
+| [Mis Finanzas](https://mis-finanzas-mankx.vercel.app) | Finanzas personales sin servidor, con gráficas animadas | React, Chart.js |
 
 ## Correr en local
 
