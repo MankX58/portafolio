@@ -552,7 +552,6 @@ export const skills = [
   { group: { es: "Fundamentos", en: "Fundamentals" }, items: [
     ["Python", ["blissens"]],
     ["Pruebas automatizadas (Vitest, pytest)", ["dilo-con-hechos", "blissens", "esman-parfum"]],
-    ["Git y despliegue (Vercel)", ["esman-parfum", "permanece", "dilo-con-hechos", "blissens", "vitania", "chatbot-ia"]],
   ] },
 ];
 
