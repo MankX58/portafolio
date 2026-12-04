@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useState } from "react";
+import { flushSync } from "react-dom";
 
 const Prefs = createContext(null);
 
@@ -27,7 +28,7 @@ export function PrefsProvider({ children }) {
     save("lang", lang);
   }, [lang]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
     save("theme", theme);
   }, [theme]);
@@ -42,7 +43,15 @@ export function PrefsProvider({ children }) {
         theme,
         t,
         toggleLang: () => setLang((l) => (l === "es" ? "en" : "es")),
-        toggleTheme: () => setTheme((x) => (x === "dark" ? "light" : "dark")),
+        // El tema nuevo se abre en círculo desde donde hiciste clic (View Transitions); sin soporte, cambia directo.
+        toggleTheme: (e) => {
+          const flip = () => setTheme((x) => (x === "dark" ? "light" : "dark"));
+          if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return flip();
+          const root = document.documentElement.style;
+          root.setProperty("--vt-x", `${e?.clientX ?? innerWidth / 2}px`);
+          root.setProperty("--vt-y", `${e?.clientY ?? 0}px`);
+          document.startViewTransition(() => flushSync(flip));
+        },
       }}
     >
       {children}

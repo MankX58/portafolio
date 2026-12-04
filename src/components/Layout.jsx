@@ -14,6 +14,31 @@ const sections = [
   ["contacto", { es: "Contacto", en: "Contact" }],
 ];
 
+// Estación actual: la última sección cuyo inicio ya pasó el 40 % de la pantalla. -1 = antes de la primera.
+function useStation() {
+  const { pathname } = useLocation();
+  const [active, setActive] = useState(-1);
+  useEffect(() => {
+    if (pathname !== "/") return setActive(-1);
+    const onScroll = () => {
+      let cur = -1;
+      sections.forEach(([id], i) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= innerHeight * 0.4) cur = i;
+      });
+      if (cur >= 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) cur = sections.length - 1;
+      setActive(cur);
+    };
+    onScroll();
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
+  }, [pathname]);
+  return active;
+}
+
+const dot = (i, active) =>
+  i === active ? "border-accent bg-accent ring-4 ring-accent/25" : i < active ? "border-accent bg-accent" : "border-ink-faint bg-paper group-hover:border-accent";
+
 export default function Layout({ children }) {
   const { pathname, hash } = useLocation();
   const [palette, setPalette] = useState(false);
@@ -66,6 +91,7 @@ function Header({ openPalette }) {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
   const { pathname } = useLocation();
+  const active = useStation();
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
@@ -78,24 +104,31 @@ function Header({ openPalette }) {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-paper/80 backdrop-blur-md">
-      <motion.div className="absolute inset-x-0 bottom-[-1px] h-px origin-left bg-accent" style={{ scaleX: progress }} />
+      <motion.div className="absolute inset-x-0 bottom-[-1px] h-px origin-left bg-accent lg:hidden" style={{ scaleX: progress }} />
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link to="/" className="group flex min-w-0 items-center gap-2.5 py-2 font-wide font-bold tracking-tight">
           <Mark />
           <span className="truncate">{me.short}</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 text-sm lg:flex" aria-label="Principal">
-          {sections.map(([id, label]) => (
-            <Link key={id} to={`/#${id}`} className="rounded-full px-3 py-1.5 text-ink-soft hover:text-ink hover:bg-surface transition-colors">
-              {t(label)}
+        {/* Tira de línea, como la que va sobre las puertas del metro: se enciende hasta la estación donde estás. */}
+        <nav className="hidden text-[13px] lg:flex" aria-label="Principal">
+          {sections.map(([id, label], i) => (
+            <Link key={id} to={`/#${id}`} aria-current={i === active ? "location" : undefined}
+              className={`group flex flex-col items-center gap-1.5 py-2 transition-colors hover:text-ink ${i === active ? "text-ink" : "text-ink-soft"}`}>
+              <span className="px-3 xl:px-4">{t(label)}</span>
+              <span className="flex w-full items-center" aria-hidden>
+                <span className={`h-[3px] flex-1 transition-colors duration-500 ${i === 0 ? "" : i <= active ? "bg-accent" : "bg-line"}`} />
+                <span className={`size-3 rounded-full border-[2.5px] transition-[background-color,border-color,box-shadow] duration-300 ${dot(i, active)}`} />
+                <span className={`h-[3px] flex-1 transition-colors duration-500 ${i === sections.length - 1 ? "" : i < active ? "bg-accent" : "bg-line"}`} />
+              </span>
             </Link>
           ))}
         </nav>
 
         <div className="flex shrink-0 items-center gap-1">
           <button onClick={openPalette} aria-label={t({ es: "Buscar", en: "Search" })} className="hidden items-center gap-2 rounded-full px-3 py-1.5 text-xs text-ink-faint ring-1 ring-line transition-colors hover:text-ink hover:ring-ink lg:inline-flex">
-            <MagnifyingGlass className="size-3.5" aria-hidden /> <kbd className="font-mono">Ctrl K</kbd>
+            <MagnifyingGlass className="size-3.5" aria-hidden /> <kbd className="font-mono">{/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K"}</kbd>
           </button>
           <div className="hidden items-center gap-1 sm:flex"><Toggles /></div>
           <a href={me.cv[lang]} download className="hidden whitespace-nowrap rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-accent hover:text-accent-ink sm:inline-flex">
@@ -112,8 +145,10 @@ function Header({ openPalette }) {
           <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}
             className="overflow-hidden border-t border-line bg-paper lg:hidden" aria-label="Móvil">
             <div className="flex flex-col px-4 py-3">
-              {sections.map(([id, label]) => (
-                <Link key={id} to={`/#${id}`} onClick={() => setOpen(false)} className="border-b border-line py-3 font-wide text-2xl font-bold last:border-0">
+              {sections.map(([id, label], i) => (
+                <Link key={id} to={`/#${id}`} onClick={() => setOpen(false)} aria-current={i === active ? "location" : undefined}
+                  className="group flex items-center gap-3 border-b border-line py-3 font-wide text-2xl font-bold last:border-0">
+                  <span className={`size-3.5 shrink-0 rounded-full border-[3px] ${dot(i, active)}`} aria-hidden />
                   {t(label)}
                 </Link>
               ))}

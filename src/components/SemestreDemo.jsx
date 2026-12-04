@@ -54,7 +54,7 @@ export default function SemestreDemo() {
             <input type="range" min="0" max="5" step="0.1" value={g.score}
               onChange={(e) => setScore(g.id, parseFloat(e.target.value))}
               aria-label={`${t(g.name)} (${g.weight}%)`}
-              className="h-2 w-full cursor-pointer accent-accent" />
+              className="h-6 w-full cursor-pointer accent-accent" />
             <span className="text-right font-mono tabular-nums">{g.score.toFixed(1)}</span>
           </label>
         ))}
@@ -72,6 +72,10 @@ export default function SemestreDemo() {
             {needed <= 0 ? "0.0" : needed > 5 ? "> 5.0" : needed.toFixed(1)}
           </motion.p>
           <p className={`text-xs font-semibold ${verdict.tone}`}>{verdict.text}</p>
+        </div>
+        {/* La nota que necesitas, sobre la escala de 0 a 5. */}
+        <div className={`col-span-2 h-2 overflow-hidden rounded-full bg-line ${verdict.tone}`} aria-hidden>
+          <div className="h-full rounded-full bg-current transition-[width] duration-300" style={{ width: `${Math.min(5, Math.max(0, needed)) * 20}%` }} />
         </div>
       </div>
 

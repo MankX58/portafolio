@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { motion, useScroll, useSpring } from "motion/react";
+import { AnimatePresence, motion, useMotionValue, useScroll, useSpring } from "motion/react";
 import { Link } from "react-router";
 import { Graph } from "@phosphor-icons/react";
 import { certs, facts, me, principles, projects, skills, timeline } from "../content";
@@ -163,6 +163,16 @@ function Work() {
   const extra = others.slice(2);
   const rest = projects.filter((p) => !p.featured);
 
+  const [preview, setPreview] = useState(null);
+  const x = useSpring(useMotionValue(0), { stiffness: 350, damping: 32 });
+  const y = useSpring(useMotionValue(0), { stiffness: 350, damping: 32 });
+  // Arriba a la derecha del cursor; cerca del borde derecho pasa a la izquierda. jump = sin animar al entrar.
+  const track = (e, jump = false) => {
+    const nx = e.clientX + 280 > innerWidth ? e.clientX - 280 : e.clientX + 24;
+    const ny = e.clientY - 200; // por encima del cursor: la fila que lees queda libre
+    if (jump) { x.jump(nx); y.jump(ny); } else { x.set(nx); y.set(ny); }
+  };
+
   return (
     <section id="proyectos" className={`${wrap} py-16 sm:py-32`}>
       <SectionHead title={t({ es: "Proyectos que alguien usa", en: "Projects someone uses" })}
@@ -224,22 +234,26 @@ function Work() {
 
       <Reveal className="mt-12 sm:mt-16">
         <h3 className="mb-2 font-wide text-xl font-bold">{t({ es: "Más casos de estudio", en: "More case studies" })}</h3>
-        <ul>
+        <ul onMouseMove={track} onMouseLeave={() => setPreview(null)}>
           {rest.map((p) => (
-            <li key={p.slug} className="group relative grid gap-1 border-b border-line py-4 sm:grid-cols-[14rem_1fr_auto] sm:items-center sm:gap-8">
+            <li key={p.slug} onMouseEnter={(e) => { if (!preview) track(e, true); setPreview(p.image); }} className="group relative grid gap-1 border-b border-line py-4 sm:grid-cols-[14rem_1fr_auto] sm:items-center sm:gap-8">
               <CaseLink p={p} className="font-wide text-xl font-extrabold sm:text-2xl tracking-[-0.03em] transition-colors group-hover:text-accent">{p.name}</CaseLink>
               <div>
                 <p className="text-ink-soft">{t(p.tagline)}</p>
                 <p className="mt-1 hidden font-mono text-xs text-ink-faint sm:block">{p.stack.join(", ")}</p>
               </div>
               <ExtLinks p={p} />
-              {p.image && (
-                <img src={p.image} alt="" aria-hidden loading="lazy"
-                  className="pointer-events-none absolute right-52 top-1/2 hidden w-60 -translate-y-1/2 rotate-3 rounded-lg opacity-0 shadow-[0_20px_40px_-20px_rgb(20_20_30/0.45)] ring-1 ring-line transition-all duration-500 group-hover:rotate-0 group-hover:opacity-100 xl:block" />
-              )}
             </li>
           ))}
         </ul>
+        {/* Vista previa que sigue al cursor, a un lado, para no tapar lo que estás leyendo. Solo con mouse. */}
+        <AnimatePresence>
+          {preview && (
+            <motion.img key="preview" src={preview} alt="" aria-hidden style={{ x, y }}
+              initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.92 }} transition={{ duration: 0.18 }}
+              className="pointer-events-none fixed left-0 top-0 z-40 hidden aspect-[16/10] w-64 rounded-xl bg-paper object-cover object-top shadow-[0_24px_48px_-20px_rgb(10_10_20/0.55)] ring-1 ring-line [@media(hover:hover)]:lg:block" />
+          )}
+        </AnimatePresence>
       </Reveal>
     </section>
   );
