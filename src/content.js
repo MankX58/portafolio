@@ -56,7 +56,7 @@ export const projects = [
     },
     image: "/shots/esman-preview.jpg",
     thumb: "/shots/esman.png",
-    gallery: ["/shots/esman-catalogo.png", "/shots/esman-producto.jpg", "/shots/esman-carrito.jpg", "/shots/esman-pedido.jpg", "/shots/esman-seguimiento.jpg", "/shots/esman-cotizar.jpg", "/shots/esman-login.jpg"],
+    gallery: ["/shots/esman-inicio.jpg", "/shots/esman-catalogo.png", "/shots/esman-producto.jpg", "/shots/esman-carrito.jpg", "/shots/esman-pedido.jpg", "/shots/esman-seguimiento.jpg", "/shots/esman-cotizar.jpg", "/shots/esman-login.jpg"],
     live: "https://esmanparfum.vercel.app",
     repo: "https://github.com/MankX58/esmanparfum",
     stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Neon Postgres", "Auth0", "Wompi", "Vercel"],
