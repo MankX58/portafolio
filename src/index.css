@@ -17,6 +17,10 @@
   --accent: #cc3a1c;
   --accent-text: #a92c12;
   --accent-ink: #ffffff;
+  /* Estados de la demo de Mi Semestre (texto pequeño: todos pasan 4,5:1 sobre paper y surface). */
+  --ok: #1f6a3a;
+  --warn: #8a4a00;
+  --bad: #a92c12;
   --bar-h: 0px;
   color-scheme: light;
 }
@@ -32,6 +36,9 @@
     --accent: #ffb02e;
     --accent-text: #ffb02e;
     --accent-ink: #16120a;
+    --ok: #7fd49a;
+    --warn: #ffb02e;
+    --bad: #ff8b7a;
     color-scheme: dark;
   }
 }
@@ -46,6 +53,9 @@
   --accent: #ffb02e;
   --accent-text: #ffb02e;
   --accent-ink: #16120a;
+  --ok: #7fd49a;
+  --warn: #ffb02e;
+  --bad: #ff8b7a;
   color-scheme: dark;
 }
 
@@ -60,6 +70,9 @@
   --color-accent: var(--accent);
   --color-accent-text: var(--accent-text);
   --color-accent-ink: var(--accent-ink);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
