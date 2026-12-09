@@ -1,6 +1,6 @@
-import { createContext, lazy, Suspense, useContext, useEffect, useRef, useState } from "react";
+import { createContext, lazy, Suspense, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { Link, matchPath, useLocation } from "react-router";
+import { Link, matchPath, useLocation, useNavigationType } from "react-router";
 import { ArrowRight, ArrowUpRight, DownloadSimple, FilePdf, List, MagnifyingGlass, Moon, PaperPlaneTilt, Sun, X } from "@phosphor-icons/react";
 import { me, projects } from "../content";
 import { usePrefs } from "../prefs";
@@ -37,18 +37,36 @@ function useStation() {
 }
 
 export default function Layout({ children }) {
-  const { pathname, hash } = useLocation();
+  const { hash, key } = useLocation();
+  const nav = useNavigationType();
   const [palette, setPalette] = useState(false);
   const [sheet, setSheet] = useState(null);
 
-  // Al cambiar de ruta: ir al ancla si hay, o arriba.
+  // Posición de cada página del historial: «atrás» devuelve a donde estabas (también tras recargar).
+  const pos = useRef(null);
+  if (!pos.current) pos.current = { key, last: 0, saved: JSON.parse(sessionStorage.getItem("pos") || "{}") };
   useEffect(() => {
+    history.scrollRestoration = "manual";
+    const s = pos.current;
+    const track = () => { s.last = scrollY; };
+    const keep = () => sessionStorage.setItem("pos", JSON.stringify({ ...s.saved, [s.key]: s.last }));
+    addEventListener("scroll", track, { passive: true });
+    addEventListener("pagehide", keep);
+    return () => { removeEventListener("scroll", track); removeEventListener("pagehide", keep); };
+  }, []);
+
+  // Al cambiar de ruta: volver a la posición guardada, ir al ancla si hay, o arriba.
+  // Va antes de pintar, para anotar dónde quedó la página que se va antes de que el navegador la recorte.
+  useLayoutEffect(() => {
+    const s = pos.current;
+    if (s.key !== key) s.saved[s.key] = s.last;
+    s.key = key;
     setSheet(null);
-    if (!hash) {
-      window.scrollTo(0, 0);
-      return;
-    }
-    // La sección puede no existir aún mientras termina la transición de página.
+    const go = (top) => { s.last = top; scrollTo({ top, behavior: "instant" }); };
+    const back = nav === "POP" ? s.saved[key] : undefined;
+    if (back != null) return go(back);
+    if (!hash) return go(0);
+    // La sección puede tardar un momento en existir (la portada aún se está montando).
     let tries = 0;
     const id = setInterval(() => {
       const el = document.getElementById(hash.slice(1));
@@ -58,7 +76,7 @@ export default function Layout({ children }) {
       }
     }, 50);
     return () => clearInterval(id);
-  }, [pathname, hash]);
+  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const onKey = (e) => {
