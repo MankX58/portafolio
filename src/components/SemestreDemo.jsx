@@ -46,7 +46,7 @@ export default function SemestreDemo({ bare = false }) {
     <figure className={bare ? "p-2" : "rounded-[20px] border border-line bg-surface p-4 sm:p-6"}>
       <figcaption className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         {!bare && <span className="text-sm font-semibold">{t({ es: "Mueve las notas: así funciona Mi Semestre", en: "Move the grades: this is how Mi Semestre works" })}</span>}
-        <span className="font-data text-xs text-ink-faint">{t({ es: "Cálculo · 25 %", en: "Calculus · 25%" })}</span>
+        <span className="font-data text-xs text-ink-faint">{t({ es: "Cálculo · notas de 0 a 5 · se gana con 3.0", en: "Calculus · grades 0 to 5 · pass with 3.0" })}</span>
       </figcaption>
 
       {/* El resultado va arriba: mientras mueves una nota con el pulgar, sigue a la vista. */}

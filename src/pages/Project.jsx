@@ -15,7 +15,6 @@ export default function Project() {
 
   useEffect(() => {
     if (p) document.title = `${p.name} | ${me.short}`;
-    return () => void (document.title = `${me.short} | Front-end Developer`);
   }, [p]);
 
   if (!p) return <NotFound />;

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Link } from "react-router";
 import { FilePdf, Graph, Plus } from "@phosphor-icons/react";
@@ -14,6 +14,8 @@ import { Arrow, Button, Cabin, CableRule, SectionHead, Shot, Station, ext, safeU
 const focus = { "esman-parfum": "72% 40%", "dilo-con-hechos": "80% 38%", blissens: "40% 70%" };
 
 export default function Home() {
+  const { t, lang } = usePrefs();
+  useEffect(() => void (document.title = `${me.short} | ${t(me.role)}`), [lang]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <>
       <Hero />
@@ -453,8 +455,8 @@ function Contact() {
             </h2>
             <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-ink-soft text-pretty">
               {t({
-                es: "Busco una práctica o un primer rol junior en front-end. Hablo español e inglés, y me encantaría empezar con una prueba técnica.",
-                en: "I'm looking for an internship or a first junior front-end role. I speak Spanish and English, and I'd love to start with a technical test.",
+                es: "Busco una práctica o un primer rol junior como desarrollador web. Hablo español e inglés, y me encantaría empezar con una prueba técnica.",
+                en: "I'm looking for an internship or a first junior web developer role. I speak Spanish and English, and I'd love to start with a technical test.",
               })}
             </p>
           </div>

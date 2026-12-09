@@ -62,7 +62,7 @@ export default function Palette({ close }) {
               </button>
             </li>
           ))}
-          {!list.length && <li className="px-3 py-6 text-center text-sm text-ink-faint">{t({ es: "Nada por aquí.", en: "Nothing here." })}</li>}
+          {!list.length && <li className="px-3 py-6 text-center text-sm text-ink-faint">{t({ es: `No encontré «${q}». Prueba con el nombre de un proyecto, «CV» o «correo».`, en: `No match for “${q}”. Try a project name, “CV” or “email”.` })}</li>}
         </ul>
       </motion.div>
     </motion.div>

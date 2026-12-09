@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useAnimate, useReducedMotion } from "motion/react";
 import { Link } from "react-router";
-import { projects } from "../content";
+import { me, projects } from "../content";
 import { usePrefs } from "../prefs";
 import { useSheet } from "../components/Layout";
 import { Arrow, Button, Cabin, Station } from "../components/ui";
@@ -15,7 +15,10 @@ export default function NotFound() {
   const reduce = useReducedMotion();
   const [scope, animate] = useAnimate();
   const rock = () => { if (!reduce) animate(scope.current, swing, { duration: 2.2, ease: "easeOut" }); };
-  useEffect(rock, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    document.title = `404 | ${me.short}`;
+    rock();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <section className="wrap py-14 sm:py-20 lg:py-28">
@@ -34,9 +37,9 @@ export default function NotFound() {
 
       <p className="mt-6 font-data text-sm text-ink-faint">404</p>
       <h1 className="mt-3 max-w-4xl font-cond text-[clamp(2.8rem,11vw,6.5rem)] leading-[0.88] text-balance">
-        {t({ es: "Dijkstra no encontró una ruta hasta aquí.", en: "Dijkstra couldn't find a route to here." })}
+        {t({ es: "Esta estación no existe.", en: "This station doesn't exist." })}
       </h1>
-      <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-ink-soft">{t({ es: "Esta página no existe, pero el inicio sí.", en: "This page doesn't exist, but the home page does." })}</p>
+      <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-ink-soft">{t({ es: "Puede que el enlace esté mal escrito o que la página se haya movido.", en: "The link may be mistyped, or the page may have moved." })}</p>
       <div className="mt-8 flex flex-wrap gap-3">
         <Button to="/">{t({ es: "Volver al inicio", en: "Back home" })} <Arrow /></Button>
         <Button variant="ghost" onClick={() => open("contact")} aria-haspopup="dialog">{t({ es: "Escribirme", en: "Get in touch" })}</Button>

@@ -37,6 +37,7 @@ function useStation() {
 }
 
 export default function Layout({ children }) {
+  const { t } = usePrefs();
   const { hash, key } = useLocation();
   const nav = useNavigationType();
   const [palette, setPalette] = useState(false);
@@ -95,7 +96,7 @@ export default function Layout({ children }) {
     <SheetContext.Provider value={setSheet}>
       <div className="flex min-h-dvh flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[90] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2.5 focus:text-paper">
-          Skip to content
+          {t({ es: "Saltar al contenido", en: "Skip to content" })}
         </a>
         <Header openPalette={() => setPalette(true)} />
         <main id="main" className="flex-1">{children}</main>
@@ -377,7 +378,7 @@ function Footer() {
         <div className="flex gap-6">
           <a className="inline-flex min-h-11 items-center hover:text-ink" href={safeUrl(me.github)} {...ext}>GitHub</a>
           <a className="inline-flex min-h-11 items-center hover:text-ink" href={safeUrl(me.linkedin)} {...ext}>LinkedIn</a>
-          <a className="inline-flex min-h-11 items-center hover:text-ink" href={`mailto:${me.email}`}>Email</a>
+          <a className="inline-flex min-h-11 items-center hover:text-ink" href={`mailto:${me.email}`}>{t({ es: "Correo", en: "Email" })}</a>
         </div>
       </div>
     </footer>
