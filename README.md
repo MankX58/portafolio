@@ -23,7 +23,7 @@ Hecho a mano con **React 19, Vite, Tailwind CSS 4, React Router 7 y Motion**, si
 | [Blissens](https://blissens-flow.vercel.app) | Panel para que una clínica odontológica recupere pacientes, convocatoria ESTUD-IA | React, TypeScript, FastAPI, pandas |
 | [Mis Finanzas](https://mis-finanzas-mankx.vercel.app) | Finanzas personales y tarjeta de crédito que separa lo propio de lo ajeno, con gráficos SVG propios | React, Neon Auth, Neon Postgres, Vercel Functions |
 | [Permanece+](https://permanece.vercel.app) | Plataforma de asesorías académicas con medición de impacto | React, Express 5, PostgreSQL, Auth0 |
-| [Mi Semestre](https://gestion-universitaria-fikx.vercel.app) | Plataforma académica: arma tu horario desde el PDF de oferta, notas, agenda, faltas y profesores ([código](https://github.com/manelguvi300-max/student-planner-and-grades)) | Next.js, Drizzle ORM, Better Auth, pdf.js |
+| [Mi Semestre](https://misemestre.vercel.app) | Plataforma académica: arma tu horario desde el PDF de oferta, notas, agenda, faltas y profesores ([código](https://github.com/manelguvi300-max/student-planner-and-grades)) | Next.js, Drizzle ORM, Better Auth, pdf.js |
 | [Chatbot IA](https://github.com/MankX58/Chatbot-IA) | Soporte tecnológico universitario con IA y escalamiento a humanos | React, Vercel Functions, DeepSeek |
 
 ## Correr en local
