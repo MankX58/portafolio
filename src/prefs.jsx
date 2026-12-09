@@ -18,10 +18,13 @@ function save(key, value) {
   } catch {}
 }
 
+// En el build (sin navegador) se pinta en español y claro; el tema lo pone el CSS según index.html.
+const browser = typeof window !== "undefined";
+
 export function PrefsProvider({ children }) {
-  const [lang, setLang] = useState(() => stored("lang", ["es", "en"], navigator.language?.startsWith("es") ? "es" : "en"));
+  const [lang, setLang] = useState(() => (browser ? stored("lang", ["es", "en"], navigator.language?.startsWith("es") ? "es" : "en") : "es"));
   const [theme, setTheme] = useState(() =>
-    stored("theme", ["light", "dark"], matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+    browser ? stored("theme", ["light", "dark"], matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : "light",
   );
 
   useEffect(() => {

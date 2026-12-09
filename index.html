@@ -18,8 +18,10 @@
     <meta name="theme-color" content="#f1efe9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
-    <!-- Tema guardado antes de pintar. Si cambias este script, actualiza su hash en la CSP de vercel.json (el build avisa). -->
-    <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+    <!-- Antes de pintar: el tema guardado, y si la página que trae este HTML (pintada en el build, en español,
+         para la ruta de data-ruta) no es la que se pidió o la visita es en inglés, se esconde hasta que cargue el JS.
+         Si cambias este script, actualiza su hash en la CSP de vercel.json (el build avisa). -->
+    <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;var l=localStorage.getItem("lang")}catch(e){}var d=document.documentElement,p=location.pathname.replace(/\/+$/,"")||"/";if(d.dataset.ruta!==p||!(l==="es"||l!=="en"&&/^es/.test(navigator.language)))d.classList.add("sin-pre")</script>
   </head>
   <body>
     <div id="root"></div>

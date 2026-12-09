@@ -74,7 +74,7 @@ export default function Project() {
         </div>
       </header>
 
-      {p.image && <Shot src={p.image} sizes="(min-width: 1280px) 1200px, 100vw" alt={`${p.name}: ${t({ es: "pantalla principal", en: "main screen" })}`} className="mt-10 lg:mt-12" />}
+      {p.image && <Shot src={p.image} eager sizes="(min-width: 1280px) 1200px, 100vw" alt={`${p.name}: ${t({ es: "pantalla principal", en: "main screen" })}`} className="mt-10 lg:mt-12" />}
 
       {p.metrics && (
         <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-y border-line py-8 sm:grid-cols-4">

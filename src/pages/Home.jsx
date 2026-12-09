@@ -33,7 +33,7 @@ function Hero() {
   return (
     <section className="wrap pt-8 pb-6 sm:pt-12 lg:pt-16 lg:pb-12">
       <div className="flex items-center gap-3.5">
-        <img {...pic("/manuel.jpg", "56px")} alt="" className="size-14 shrink-0 rounded-2xl object-cover object-[50%_28%]" />
+        <img {...pic("/manuel.jpg", "56px")} alt="" loading="lazy" className="size-14 shrink-0 rounded-2xl object-cover object-[50%_28%]" />
         <div className="min-w-0 leading-snug">
           <p className="text-lg font-semibold tracking-tight">{me.name}</p>
           <p className="text-[0.95rem] text-ink-soft">{t(me.role)}, {t(me.location)}</p>
@@ -61,6 +61,10 @@ function Hero() {
     </section>
   );
 }
+
+// Cuánto sube cada estación en PC (2,5 rem por escalón). En clases y no en style: así el HTML
+// pregenerado no necesita estilos en línea (la CSP los bloquea).
+const RISE = ["lg:pt-0 [--rise:0rem]", "lg:pt-[2.5rem] [--rise:2.5rem]", "lg:pt-[5rem] [--rise:5rem]", "lg:pt-[7.5rem] [--rise:7.5rem]", "lg:pt-[10rem] [--rise:10rem]"];
 
 // Las cifras son estaciones de un cable: vertical en el celular, en diagonal (subiendo) en PC.
 // Al cargar, la cabina sale de la primera estación y llega a la última. Una sola vez.
@@ -99,8 +103,8 @@ function Stations() {
       )}
       <ol className="relative grid gap-6 lg:grid-cols-4 lg:gap-0">
         {facts.map((f, i) => (
-          <li key={i} style={{ "--rise": last - i }} className="relative pl-10 lg:pl-0 lg:pt-[calc(var(--rise)*2.5rem)]">
-            <span data-stop className="absolute left-0 top-1 lg:top-[calc(var(--rise)*2.5rem)]"><Station on={i === last} /></span>
+          <li key={i} className={`relative pl-10 lg:pl-0 ${RISE[last - i]}`}>
+            <span data-stop className="absolute left-0 top-1 lg:top-[var(--rise)]"><Station on={i === last} /></span>
             <div className="lg:pt-7 lg:pl-7 lg:pr-4">
               <p className="font-data text-2xl font-medium leading-none tracking-tight">{f.value}</p>
               <p className="mt-1.5 max-w-[24ch] text-[0.95rem] leading-snug text-ink-soft">{t(f.label)}</p>

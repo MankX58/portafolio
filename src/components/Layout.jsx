@@ -47,7 +47,7 @@ export default function Layout({ children }) {
   // Una visita nueva (escribir la dirección, abrir un enlace) empieza de cero.
   const pos = useRef(null);
   if (!pos.current) {
-    const fresh = performance.getEntriesByType("navigation")[0]?.type === "navigate";
+    const fresh = typeof window === "undefined" || performance.getEntriesByType("navigation")[0]?.type === "navigate";
     pos.current = { key, last: 0, saved: fresh ? {} : JSON.parse(sessionStorage.getItem("pos") || "{}") };
   }
   useEffect(() => {
@@ -144,7 +144,7 @@ function Header({ openPalette }) {
         <div className="hidden shrink-0 items-center gap-1 lg:flex">
           <button onClick={openPalette} aria-label={t({ es: "Buscar", en: "Search" })}
             className="inline-flex min-h-10 items-center gap-2 rounded-full px-3 text-xs text-ink-faint ring-1 ring-line transition-colors hover:text-ink hover:ring-ink">
-            <MagnifyingGlass className="size-3.5" aria-hidden /> <kbd className="font-data">{/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K"}</kbd>
+            <MagnifyingGlass className="size-3.5" aria-hidden /> <kbd className="font-data">{/Mac|iPhone|iPad/.test(globalThis.navigator?.platform) ? "⌘ K" : "Ctrl K"}</kbd>
           </button>
           <Toggles />
           <Button variant="primary" onClick={() => open("cv")} aria-haspopup="dialog" className="ml-1 min-h-10 px-4 text-sm">

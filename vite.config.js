@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { defineConfig } from "vite";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createServer, defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { me, projects } from "./src/content.js";
@@ -24,33 +24,55 @@ const cspGuard = {
   },
 };
 
-// Al compartir un caso en WhatsApp o LinkedIn, el enlace muestra su título, su descripción y su imagen
-// (public/og/<slug>.jpg) en vez de los de la portada: un HTML por caso con sus etiquetas, el resto igual.
+// Cada página sale del build ya pintada (en español), para que se vea antes de que baje y corra el JS:
+// la portada en dist/index.html y cada caso en dist/proyectos/<slug>/index.html, este con su título,
+// descripción e imagen para compartir (public/og/<slug>.jpg) en WhatsApp o LinkedIn.
+// El script de index.html la esconde si la ruta o el idioma no coinciden; React la reemplaza al montar.
 const SITE = "https://portafolio-manugv.vercel.app";
 const attr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-const ogPerRoute = {
-  name: "og-por-ruta",
+const prerender = {
+  name: "paginas-pintadas",
   apply: "build",
-  closeBundle() {
-    const html = readFileSync("dist/index.html", "utf8");
-    for (const p of projects) {
-      const title = attr(`${p.name} | ${me.short}`);
-      const desc = attr(p.tagline.es);
-      const page = html
-        .replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
-        .replace(/(name="description" content=")[^"]*/, `$1${desc}`)
-        .replace(/(property="og:title" content=")[^"]*/, `$1${title}`)
-        .replace(/(property="og:description" content=")[^"]*/, `$1${desc}`)
-        .replace(/(property="og:url" content=")[^"]*/, `$1${SITE}/proyectos/${p.slug}`)
-        .replace(/(property="og:image" content=")[^"]*/, `$1${SITE}/og/${p.image ? p.slug : "inicio"}.jpg`);
-      mkdirSync(`dist/proyectos/${p.slug}`, { recursive: true });
-      writeFileSync(`dist/proyectos/${p.slug}/index.html`, page);
+  async closeBundle() {
+    // Caché aparte y sin preoptimizar: no toca la de `npm run dev` si está corriendo.
+    const server = await createServer({
+      configFile: false, plugins: [react()], appType: "custom", logLevel: "error", cacheDir: "node_modules/.vite-prerender",
+      optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false },
+    });
+    try {
+      const { render } = await server.ssrLoadModule("/src/entry-server.jsx");
+      const base = readFileSync("dist/index.html", "utf8");
+      // La letra de los titulares se pide de una vez, junto con el CSS: así cambia antes de que la página se mueva.
+      const font = readdirSync("dist/assets").find((f) => /^archivo-latin.*\.woff2$/.test(f));
+      const head = font ? `<link rel="preload" href="/assets/${font}" as="font" type="font/woff2" crossorigin>
+  </head>` : "</head>";
+      // Los estilos en línea los bloquearía la CSP: el cuadro inicial va sin ellos y React los pone al montar.
+      const page = (html, url) => html
+        .replace('<html lang="es">', () => `<html lang="es" data-ruta="${url}">`)
+        .replace("</head>", () => head)
+        .replace('<div id="root"></div>', () => `<div id="root">${render(url).replace(/ style="[^"]*"/g, "")}</div>`);
+      writeFileSync("dist/index.html", page(base, "/"));
+      for (const p of projects) {
+        const title = attr(`${p.name} | ${me.short}`);
+        const desc = attr(p.tagline.es);
+        const html = base
+          .replace(/<title>.*?<\/title>/, () => `<title>${title}</title>`)
+          .replace(/(name="description" content=")[^"]*/, (_, a) => a + desc)
+          .replace(/(property="og:title" content=")[^"]*/, (_, a) => a + title)
+          .replace(/(property="og:description" content=")[^"]*/, (_, a) => a + desc)
+          .replace(/(property="og:url" content=")[^"]*/, (_, a) => `${a}${SITE}/proyectos/${p.slug}`)
+          .replace(/(property="og:image" content=")[^"]*/, (_, a) => `${a}${SITE}/og/${p.image ? p.slug : "inicio"}.jpg`);
+        mkdirSync(`dist/proyectos/${p.slug}`, { recursive: true });
+        writeFileSync(`dist/proyectos/${p.slug}/index.html`, page(html, `/proyectos/${p.slug}`));
+      }
+    } finally {
+      await server.close();
     }
   },
 };
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), cspGuard, ogPerRoute],
+  plugins: [react(), tailwindcss(), cspGuard, prerender],
   // React y el router cambian poco: en su propio archivo quedan en caché aunque cambie el contenido del sitio.
   build: {
     rolldownOptions: {

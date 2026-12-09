@@ -67,13 +67,14 @@ export function pic(src, sizes = "100vw") {
 // Captura real de un proyecto, sin marco de navegador falso.
 // focus ("x% y%"): en el celular se acerca a ese punto, para que el detalle se lea a 360 px.
 // contain: la pantalla entera, sin recortar (galería del caso).
-export function Shot({ src, alt = "", sizes, focus, ratio = "aspect-[16/10]", contain = false, hover = false, className = "" }) {
+// eager: la imagen que se ve al abrir la página (la más grande del primer pantallazo) no espera.
+export function Shot({ src, alt = "", sizes, focus, ratio = "aspect-[16/10]", contain = false, hover = false, eager = false, className = "" }) {
   const fit = contain ? "object-contain" : "object-cover object-top";
   const zoom = focus ? "scale-[1.65] lg:scale-100" : "";
   const lift = hover ? "transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] lg:group-hover:scale-[1.025]" : "";
   return (
     <div className={`overflow-hidden rounded-xl bg-surface ring-1 ring-line ${className}`}>
-      <img {...pic(src, sizes)} alt={alt} loading="lazy" decoding="async" style={focus ? { objectPosition: focus, transformOrigin: focus } : undefined}
+      <img {...pic(src, sizes)} alt={alt} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} decoding="async" style={focus ? { objectPosition: focus, transformOrigin: focus } : undefined}
         className={`block w-full ${ratio} ${fit} ${zoom} ${lift}`} />
     </div>
   );
