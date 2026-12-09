@@ -112,7 +112,7 @@ export const projects = [
       en: "Build your schedule from the university's course catalog and keep courses, professors, grades, exams, absences and your agenda in one place. Already used by students at Universidad de Medellín and Universidad Nacional.",
     },
     image: "/shots/semestre-preview.jpg",
-    gallery: ["/shots/semestre-hoy.jpg", "/shots/semestre-notas.jpg", "/shots/semestre-faltas.jpg", "/shots/semestre-agenda.jpg", "/shots/semestre-enfoque.jpg"],
+    gallery: ["/shots/semestre-hoy.jpg", "/shots/semestre-horario.jpg", "/shots/semestre-agenda.jpg", "/shots/semestre-enfoque.jpg", "/shots/semestre-notas.jpg", "/shots/semestre-faltas.jpg"],
     live: "https://misemestre.vercel.app",
     repo: "https://github.com/manelguvi300-max/student-planner-and-grades",
     stack: ["Next.js 16", "React 19", "TypeScript", "Server Actions", "Drizzle ORM", "PostgreSQL", "Better Auth", "pdf.js", "PWA", "Tailwind CSS 4"],
