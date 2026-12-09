@@ -8,7 +8,8 @@ import { me, projects } from "./src/content.js";
 // Las cabeceras viven en vercel.json; `npm run preview` sirve dist/ con las mismas para probarlas en local.
 // (En Vercel la CSP no se aplica a /cv/*.pdf, para no interferir con el visor de PDF del navegador.)
 const vercel = JSON.parse(readFileSync(new URL("./vercel.json", import.meta.url), "utf8"));
-const headers = Object.fromEntries(vercel.headers.flatMap((rule) => rule.headers.map((h) => [h.key, h.value])));
+// (La caché larga de /assets no se copia: en local haría que el navegador guarde index.html para siempre.)
+const headers = Object.fromEntries(vercel.headers.filter((rule) => !rule.source.startsWith("/assets")).flatMap((rule) => rule.headers.map((h) => [h.key, h.value])));
 
 // Si alguien cambia el script del tema en index.html, la CSP lo bloquearía en producción sin avisar: el build falla antes.
 const cspGuard = {
