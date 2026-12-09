@@ -1,15 +1,14 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Link } from "react-router";
-import { Graph, Plus } from "@phosphor-icons/react";
+import { FilePdf, Graph, Plus } from "@phosphor-icons/react";
 import { certs, facts, me, principles, projects, skills, timeline } from "../content";
 import { usePrefs } from "../prefs";
+import ContactList from "../components/ContactList";
 import SemestreDemo from "../components/SemestreDemo";
 import { useSheet } from "../components/Layout";
-import { Arrow, Button, Cabin, CableRule, CopyEmail, Reveal, SectionHead, Shot, Station, ext, safeUrl } from "../components/ui";
+import { Arrow, Button, Cabin, CableRule, SectionHead, Shot, Station, ext, safeUrl } from "../components/ui";
 
-const wrap = "mx-auto max-w-6xl px-4 sm:px-6";
-const ease = [0.16, 1, 0.3, 1];
 
 // En el celular la captura se acerca a lo que prueba el proyecto. Mis Finanzas y Mi Semestre no: mostrarían datos personales más grandes.
 const focus = { "esman-parfum": "72% 40%", "dilo-con-hechos": "80% 38%", blissens: "40% 70%" };
@@ -440,32 +439,33 @@ function Journey() {
   );
 }
 
+// Cierre: la última estación. Las mismas filas de la hoja de contacto, y el CV al lado.
 function Contact() {
-  const { t, lang } = usePrefs();
+  const { t } = usePrefs();
+  const open = useSheet();
   return (
-    <section id="contacto" className={`${wrap} py-24 sm:py-36`}>
-      <Reveal>
-        <div className="flex items-center gap-0" aria-hidden>
-          <motion.span className="h-1.5 w-24 origin-left rounded-full bg-accent sm:w-40" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.9, ease }} />
-          <span className="size-6 rounded-full border-[3.5px] border-accent bg-paper" />
+    <section id="contacto" className="border-t border-line bg-surface">
+      <div className="wrap py-16 sm:py-24 lg:py-32">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+          <div>
+            <h2 className="font-cond text-[clamp(2.8rem,11vw,6rem)] leading-[0.88] text-balance">
+              {t({ es: "¿Tienes un equipo donde pueda aportar?", en: "Got a team where I can contribute?" })}
+            </h2>
+            <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-ink-soft text-pretty">
+              {t({
+                es: "Busco una práctica o un primer rol junior en front-end. Hablo español e inglés, y me encantaría empezar con una prueba técnica.",
+                en: "I'm looking for an internship or a first junior front-end role. I speak Spanish and English, and I'd love to start with a technical test.",
+              })}
+            </p>
+          </div>
+          <div>
+            <ContactList />
+            <Button variant="ghost" onClick={() => open("cv")} aria-haspopup="dialog" className="mt-2 w-full">
+              <FilePdf className="size-5" aria-hidden /> {t({ es: "Descargar CV", en: "Download CV" })}
+            </Button>
+          </div>
         </div>
-        <h2 className="mt-8 max-w-4xl font-wide text-[clamp(2.4rem,6vw,4.6rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-balance">
-          {t({ es: "¿Tienes un equipo donde pueda aportar?", en: "Got a team where I can contribute?" })}
-        </h2>
-        <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-ink-soft">
-          {t({
-            es: "Busco una práctica o un primer rol junior en front-end. Hablo español e inglés, y me encantaría empezar con una prueba técnica.",
-            en: "I'm looking for an internship or a first junior front-end role. I speak Spanish and English, and I'd love to start with a technical test.",
-          })}
-        </p>
-      </Reveal>
-      <Reveal delay={0.1} className="mt-10 flex flex-wrap items-center gap-3">
-        <Button href={`mailto:${me.email}`} variant="accent">{t({ es: "Escribirme", en: "Email me" })} <Arrow /></Button>
-        <Button href={me.cv[lang]} variant="ghost" download>{t({ es: "Descargar CV", en: "Download CV" })}</Button>
-        <Button href={safeUrl(me.linkedin)} variant="ghost" {...ext}>LinkedIn <Arrow up /></Button>
-        <Button href={safeUrl(me.github)} variant="ghost" {...ext}>GitHub <Arrow up /></Button>
-      </Reveal>
-      <CopyEmail className="mt-6 py-2.5 text-ink-soft hover:text-ink" />
+      </div>
     </section>
   );
 }
