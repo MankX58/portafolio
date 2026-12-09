@@ -1,16 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { m, useReducedMotion } from "motion/react";
 import { Link } from "react-router";
-import { FilePdf, Graph, Plus } from "@phosphor-icons/react";
+import { FilePdf, Graph } from "@phosphor-icons/react";
 import { certs, facts, me, principles, projects, skills, timeline } from "../content";
 import { usePrefs } from "../prefs";
 import ContactList from "../components/ContactList";
-import SemestreDemo from "../components/SemestreDemo";
 import { useSheet } from "../components/Layout";
 import { Arrow, Button, Cabin, CableRule, SectionHead, Shot, Station, ext, pic, safeUrl } from "../components/ui";
 
 
-// En el celular la captura se acerca a lo que prueba el proyecto. Mis Finanzas y Mi Semestre no: mostrarían datos personales más grandes.
+// En el celular la captura se acerca a lo que prueba el proyecto. Mis Finanzas y Mi Semestre no: su portada es una pieza con texto y acercarla lo cortaría.
 const focus = { "esman-parfum": "72% 40%", "dilo-con-hechos": "80% 38%", blissens: "40% 70%" };
 
 export default function Home() {
@@ -144,7 +143,6 @@ const caseUrl = (p) => `/proyectos/${p.slug}`;
 // Un solo formato para cada proyecto: estación en el cable, captura primero (en el celular), nombre, prueba y enlaces.
 function Featured({ p, lead }) {
   const { t } = usePrefs();
-  const demo = p.slug === "mi-semestre";
   const shot = (
     <Link to={caseUrl(p)} tabIndex={-1} aria-hidden className="group block">
       <Shot src={p.image} focus={focus[p.slug]} hover ratio="aspect-[4/3] sm:aspect-[16/10]"
@@ -155,14 +153,7 @@ function Featured({ p, lead }) {
     <article>
       <CableRule label={t(p.kind)} />
       <div className={`mt-6 grid gap-6 lg:items-center lg:gap-14 ${lead ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]"}`}>
-        <div className="lg:order-2">
-          {demo ? (
-            <>
-              <div className="lg:hidden">{shot}</div>
-              <div className="hidden lg:block"><SemestreDemo /></div>
-            </>
-          ) : shot}
-        </div>
+        <div className="lg:order-2">{shot}</div>
         <div>
           <h3 className={`font-cond leading-[0.9] ${lead ? "text-[clamp(2.8rem,12vw,5.5rem)]" : "text-[clamp(2.4rem,10vw,4.25rem)]"}`}>
             <Link to={caseUrl(p)} className="hover:text-accent-text">{p.name}</Link>
@@ -183,15 +174,6 @@ function Featured({ p, lead }) {
             </Link>
             <ExtLinks p={p} />
           </div>
-          {demo && (
-            <details className="group/demo mt-6 rounded-2xl ring-1 ring-line lg:hidden">
-              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-4 font-semibold [&::-webkit-details-marker]:hidden">
-                {t({ es: "Mueve las notas: así funciona Mi Semestre", en: "Move the grades: this is how Mi Semestre works" })}
-                <Plus className="size-5 shrink-0 transition-transform duration-300 group-open/demo:rotate-45" aria-hidden />
-              </summary>
-              <div className="px-2 pb-2"><SemestreDemo bare /></div>
-            </details>
-          )}
         </div>
       </div>
     </article>
