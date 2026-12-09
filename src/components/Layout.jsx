@@ -44,8 +44,12 @@ export default function Layout({ children }) {
   const [sheet, setSheet] = useState(null);
 
   // Posición de cada página del historial: «atrás» devuelve a donde estabas (también tras recargar).
+  // Una visita nueva (escribir la dirección, abrir un enlace) empieza de cero.
   const pos = useRef(null);
-  if (!pos.current) pos.current = { key, last: 0, saved: JSON.parse(sessionStorage.getItem("pos") || "{}") };
+  if (!pos.current) {
+    const fresh = performance.getEntriesByType("navigation")[0]?.type === "navigate";
+    pos.current = { key, last: 0, saved: fresh ? {} : JSON.parse(sessionStorage.getItem("pos") || "{}") };
+  }
   useEffect(() => {
     history.scrollRestoration = "manual";
     const s = pos.current;
