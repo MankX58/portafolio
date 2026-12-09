@@ -1,21 +1,23 @@
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useScroll, useSpring } from "motion/react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { Link } from "react-router";
-import { Graph } from "@phosphor-icons/react";
+import { Graph, Plus } from "@phosphor-icons/react";
 import { certs, facts, me, principles, projects, skills, timeline } from "../content";
 import { usePrefs } from "../prefs";
 import SemestreDemo from "../components/SemestreDemo";
-import { Arrow, Button, Chip, CopyEmail, CountUp, Reveal, SectionHead, Shot, ext, safeUrl } from "../components/ui";
+import { useSheet } from "../components/Layout";
+import { Arrow, Button, Cabin, CableRule, CopyEmail, Reveal, SectionHead, Shot, Station, ext, safeUrl } from "../components/ui";
 
-const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 const wrap = "mx-auto max-w-6xl px-4 sm:px-6";
 const ease = [0.16, 1, 0.3, 1];
+
+// En el celular la captura se acerca a lo que prueba el proyecto. Mis Finanzas y Mi Semestre no: mostrarían datos personales más grandes.
+const focus = { "esman-parfum": "72% 40%", "dilo-con-hechos": "80% 38%", blissens: "40% 70%" };
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Facts />
       <Work />
       <Skills />
       <About />
@@ -26,235 +28,206 @@ export default function Home() {
 }
 
 function Hero() {
-  const { t, lang } = usePrefs();
-  const lines = t(me.headline);
+  const { t } = usePrefs();
+  const open = useSheet();
   return (
-    <section className={`${wrap} grid grid-cols-1 gap-12 pt-10 pb-20 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-12 lg:pt-20`}>
-      <div>
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}
-          className="flex items-center gap-4">
-          <img src="/manuel.jpg" alt={me.name} width="64" height="64"
-            className="size-16 rounded-2xl object-cover object-[50%_28%] ring-1 ring-line" />
-          <div className="text-sm leading-snug">
-            <p className="font-semibold">{me.name}</p>
-            <p className="text-ink-soft">{t(me.role)}, {t(me.location)}</p>
-            <p className="mt-1 inline-flex items-center gap-2 text-ink-soft">
-              <span className="relative flex size-2" aria-hidden>
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-50" />
-                <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-              </span>
-              {t(me.status)}
-            </p>
-          </div>
-        </motion.div>
-
-        <h1 key={lang} className="mt-10 font-wide text-[clamp(2.4rem,4.4vw,3.9rem)] font-extrabold leading-[1] tracking-[-0.04em]">
-          {lines.map((line, i) => (
-            <span key={line} className="block overflow-hidden pb-[0.08em] lg:whitespace-nowrap">
-              <motion.span className={`block ${i === lines.length - 1 ? "text-accent" : ""}`}
-                initial={{ y: "105%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.1 + i * 0.1, ease }}>
-                {line}
-              </motion.span>
-            </span>
-          ))}
-        </h1>
-
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, duration: 0.7, ease }}>
-          <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-ink-soft text-pretty">{t(me.intro)}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button to="/#proyectos">{t({ es: "Ver proyectos", en: "See my work" })} <Arrow /></Button>
-            <Button href={me.cv[lang]} variant="ghost" download>{t({ es: "Descargar CV", en: "Download CV" })}</Button>
-          </div>
-        </motion.div>
+    <section className="wrap pt-8 pb-6 sm:pt-12 lg:pt-16 lg:pb-12">
+      <div className="flex items-center gap-3.5">
+        <img src="/manuel.jpg" alt="" width="56" height="56" className="size-14 shrink-0 rounded-2xl object-cover object-[50%_28%]" />
+        <div className="min-w-0 leading-snug">
+          <p className="text-lg font-semibold tracking-tight">{me.name}</p>
+          <p className="text-[0.95rem] text-ink-soft">{t(me.role)}, {t(me.location)}</p>
+        </div>
       </div>
 
-      <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.9, ease }}>
-        <SemestreDemo />
-      </motion.div>
+      {/* Sin animación de entrada: es lo primero que se pinta. */}
+      <h1 className="mt-8 font-cond text-[clamp(3.1rem,14.5vw,8.5rem)] leading-[0.86] lg:mt-12 lg:text-[clamp(5rem,9.2vw,8.25rem)]">
+        {t(me.headline).map((line) => <span key={line} className="block">{line}</span>)}
+      </h1>
+      <div className="mt-8 grid gap-7 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-14">
+        <div>
+          <p className="flex items-start gap-2.5 text-[0.95rem] font-semibold leading-snug">
+            <Station on className="mt-[0.2rem]" /> {t(me.status)}
+          </p>
+          <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-ink-soft text-pretty">{t(me.intro)}</p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Button to="/#proyectos">{t({ es: "Ver proyectos", en: "See my work" })} <Arrow /></Button>
+          <Button variant="ghost" onClick={() => open("cv")} aria-haspopup="dialog">{t({ es: "Descargar CV", en: "Download CV" })}</Button>
+        </div>
+      </div>
+
+      <Stations />
     </section>
   );
 }
 
-function Facts() {
+// Las cifras son estaciones de un cable: vertical en el celular, en diagonal (subiendo) en PC.
+// Al cargar, la cabina sale de la primera estación y llega a la última. Una sola vez.
+function Stations() {
   const { t } = usePrefs();
+  const reduce = useReducedMotion();
+  const box = useRef(null);
+  const [geo, setGeo] = useState(null);
+  const last = facts.length - 1;
+
+  useLayoutEffect(() => {
+    const el = box.current;
+    const measure = () => {
+      const c = el.getBoundingClientRect();
+      const dots = [...el.querySelectorAll("[data-stop]")].map((d) => {
+        const r = d.getBoundingClientRect();
+        return { x: r.left + r.width / 2 - c.left, y: r.top + r.height / 2 - c.top };
+      });
+      const [a, b] = [dots[0], dots.at(-1)];
+      const diagonal = b.x - a.x > 8;
+      const at = (x) => a.y + ((x - a.x) * (b.y - a.y)) / (b.x - a.x);
+      setGeo({ a, b, line: diagonal ? [0, at(0), c.width, at(c.width)] : [a.x, a.y - 6, b.x, b.y] });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   return (
-    <section className="border-y border-line bg-surface">
-      <dl className={`${wrap} grid grid-cols-2 md:grid-cols-4`}>
+    <div ref={box} className="relative mt-14 lg:mt-20">
+      {geo && (
+        <svg aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible">
+          <line x1={geo.line[0]} y1={geo.line[1]} x2={geo.line[2]} y2={geo.line[3]} stroke="var(--ink)" strokeWidth="1.5" />
+        </svg>
+      )}
+      <ol className="relative grid gap-6 lg:grid-cols-4 lg:gap-0">
         {facts.map((f, i) => (
-          <Reveal key={i} delay={i * 0.06}
-            className={`py-8 pr-4 md:px-6 md:first:pl-0 ${i % 2 ? "pl-4 md:pl-6" : ""} ${i > 0 ? "md:border-l md:border-line" : ""} ${i > 1 ? "border-t border-line md:border-t-0" : ""}`}>
-            <dt className="font-wide text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
-              <CountUp value={f.value} />
-            </dt>
-            <dd className="mt-2 text-sm text-ink-soft">{t(f.label)}</dd>
-          </Reveal>
+          <li key={i} style={{ "--rise": last - i }} className="relative pl-10 lg:pl-0 lg:pt-[calc(var(--rise)*2.5rem)]">
+            <span data-stop className="absolute left-0 top-1 lg:top-[calc(var(--rise)*2.5rem)]"><Station on={i === last} /></span>
+            <div className="lg:pt-7 lg:pl-7 lg:pr-4">
+              <p className="font-data text-2xl font-medium leading-none tracking-tight">{f.value}</p>
+              <p className="mt-1.5 max-w-[24ch] text-[0.95rem] leading-snug text-ink-soft">{t(f.label)}</p>
+            </div>
+          </li>
         ))}
-      </dl>
-    </section>
+      </ol>
+      {geo && (
+        <motion.span aria-hidden className="pointer-events-none absolute" style={{ left: geo.a.x - 10, top: geo.a.y }}
+          initial={reduce ? false : { x: 0, y: 0 }} animate={{ x: geo.b.x - geo.a.x, y: geo.b.y - geo.a.y }}
+          transition={{ delay: 0.5, duration: 1.8, ease: [0.45, 0, 0.15, 1] }}>
+          <Cabin />
+        </motion.span>
+      )}
+    </div>
   );
 }
 
 function ExtLinks({ p, className = "" }) {
   const { t } = usePrefs();
   return (
-    <div className={`relative z-10 flex flex-wrap items-center gap-x-5 text-sm ${className}`}>
+    <div className={`flex flex-wrap items-center gap-x-6 ${className}`}>
       {safeUrl(p.live) && (
-        <a href={safeUrl(p.live)} {...ext} className="group inline-flex items-center gap-1.5 py-2.5 font-semibold hover:text-accent">
+        <a href={safeUrl(p.live)} {...ext} className="group inline-flex min-h-11 items-center gap-1.5 font-semibold hover:text-accent-text">
           {t({ es: "Ver en vivo", en: "Live site" })} <Arrow up />
         </a>
       )}
-      <a href={safeUrl(p.repo)} {...ext} className="group inline-flex items-center gap-1.5 py-2.5 text-ink-soft hover:text-ink">
+      <a href={safeUrl(p.repo)} {...ext} className="group inline-flex min-h-11 items-center gap-1.5 text-ink-soft hover:text-ink">
         {t({ es: "Código", en: "Code" })} <Arrow up />
       </a>
     </div>
   );
 }
 
-function CaseLink({ p, children, className = "" }) {
-  return (
-    <Link to={`/proyectos/${p.slug}`} className={`after:absolute after:inset-0 after:rounded-[inherit] ${className}`}>{children}</Link>
-  );
-}
+const caseUrl = (p) => `/proyectos/${p.slug}`;
 
-function BigCard({ p, label, flip = false }) {
+// Un solo formato para cada proyecto: estación en el cable, captura primero (en el celular), nombre, prueba y enlaces.
+function Featured({ p, lead }) {
   const { t } = usePrefs();
+  const demo = p.slug === "mi-semestre";
+  const shot = (
+    <Link to={caseUrl(p)} tabIndex={-1} aria-hidden className="group block">
+      <Shot src={p.image} focus={focus[p.slug]} hover ratio="aspect-[4/3] sm:aspect-[16/10]" />
+    </Link>
+  );
   return (
-    <Reveal>
-      <article className={`group relative grid gap-5 rounded-[20px] border border-line bg-surface p-4 sm:gap-8 transition-[border-color] duration-300 hover:border-ink-faint sm:p-8 lg:items-center ${flip ? "lg:grid-cols-[1.2fr_1fr]" : "lg:grid-cols-[1fr_1.2fr]"}`}>
-        <div className={flip ? "lg:order-2" : ""}>
-          <p className="text-sm font-semibold text-accent">{label}</p>
-          <h3 className="mt-1 font-wide text-3xl font-extrabold tracking-[-0.035em] sm:mt-2 sm:text-5xl">
-            <CaseLink p={p}>{p.name}</CaseLink>
+    <article>
+      <CableRule label={t(p.kind)} />
+      <div className={`mt-6 grid gap-6 lg:items-center lg:gap-14 ${lead ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]"}`}>
+        <div className="lg:order-2">
+          {demo ? (
+            <>
+              <div className="lg:hidden">{shot}</div>
+              <div className="hidden lg:block"><SemestreDemo /></div>
+            </>
+          ) : shot}
+        </div>
+        <div>
+          <h3 className={`font-cond leading-[0.9] ${lead ? "text-[clamp(2.8rem,12vw,5.5rem)]" : "text-[clamp(2.4rem,10vw,4.25rem)]"}`}>
+            <Link to={caseUrl(p)} className="hover:text-accent-text">{p.name}</Link>
           </h3>
-          <p className="mt-1 text-sm text-ink-faint">{t(p.kind)}</p>
-          <p className="mt-3 max-w-[52ch] leading-relaxed text-ink-soft text-pretty sm:mt-5 sm:text-lg">{t(p.tagline)}</p>
-          <dl className="mt-4 grid sm:mt-6 grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-4">
-            {p.metrics.map((m, k) => (
-              <div key={m.value + m.label.es} className={k > 1 ? "hidden sm:block" : ""}>
-                <dt className="font-wide text-2xl font-bold tracking-tight">{m.value}</dt>
-                <dd className="mt-0.5 text-xs leading-snug text-ink-faint">{t(m.label)}</dd>
+          {p.label && <p className="mt-3 text-[0.95rem] font-semibold text-accent-text">{t(p.label)}</p>}
+          <p className="mt-4 max-w-[48ch] text-lg leading-relaxed text-ink-soft text-pretty">{t(p.tagline)}</p>
+          <dl className="mt-6 grid max-w-md grid-cols-2 gap-x-6 gap-y-4">
+            {p.metrics.slice(0, lead ? 4 : 2).map((m, k) => (
+              <div key={m.value + m.label.es} className={k > 1 ? "hidden sm:block" : undefined}>
+                <dt className="font-data text-2xl font-medium leading-none tracking-tight">{m.value}</dt>
+                <dd className="mt-1.5 text-sm leading-snug text-ink-soft">{t(m.label)}</dd>
               </div>
             ))}
           </dl>
-          <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-6">{p.stack.slice(0, 6).map((s, k) => <Chip key={s} className={k > 3 ? "hidden sm:inline-flex" : ""}>{s}</Chip>)}</div>
-          <div className="mt-4 flex sm:mt-7 flex-wrap items-center gap-x-6 gap-y-3">
-            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+          <div className="mt-6 flex flex-wrap items-center gap-x-6">
+            <Link to={caseUrl(p)} className="group inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-accent decoration-2 underline-offset-[6px]">
               {t({ es: "Leer caso de estudio", en: "Read case study" })} <Arrow />
-            </span>
+            </Link>
             <ExtLinks p={p} />
           </div>
+          {demo && (
+            <details className="group/demo mt-6 rounded-2xl ring-1 ring-line lg:hidden">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-4 font-semibold [&::-webkit-details-marker]:hidden">
+                {t({ es: "Mueve las notas: así funciona Mi Semestre", en: "Move the grades: this is how Mi Semestre works" })}
+                <Plus className="size-5 shrink-0 transition-transform duration-300 group-open/demo:rotate-45" aria-hidden />
+              </summary>
+              <div className="px-2 pb-2"><SemestreDemo bare /></div>
+            </details>
+          )}
         </div>
-        <div className="overflow-hidden rounded-xl">
-          <Shot src={p.image} alt={p.name} className="transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.02]" />
-        </div>
-      </article>
-    </Reveal>
+      </div>
+    </article>
   );
 }
 
 function Work() {
   const { t } = usePrefs();
   const featured = projects.filter((p) => p.featured);
-  const [lead, second] = featured;
-  const semestre = bySlug["mi-semestre"];
-  // Los dos primeros acompañan a UdeMaps en el bento; el resto va en tarjetas grandes al final.
-  const others = featured.filter((p) => ![lead, second, semestre].includes(p));
-  const side = others.slice(0, 2);
-  const extra = others.slice(2);
   const rest = projects.filter((p) => !p.featured);
-
-  const [preview, setPreview] = useState(null);
-  const x = useSpring(useMotionValue(0), { stiffness: 350, damping: 32 });
-  const y = useSpring(useMotionValue(0), { stiffness: 350, damping: 32 });
-  // Arriba a la derecha del cursor; cerca del borde derecho pasa a la izquierda. jump = sin animar al entrar.
-  const track = (e, jump = false) => {
-    const nx = e.clientX + 280 > innerWidth ? e.clientX - 280 : e.clientX + 24;
-    const ny = e.clientY - 200; // por encima del cursor: la fila que lees queda libre
-    if (jump) { x.jump(nx); y.jump(ny); } else { x.set(nx); y.set(ny); }
-  };
-
   return (
-    <section id="proyectos" className={`${wrap} py-16 sm:py-32`}>
+    <section id="proyectos" className="wrap py-16 sm:py-24 lg:py-32">
       <SectionHead title={t({ es: "Proyectos que alguien usa", en: "Projects someone uses" })}
         kicker={t({
           es: "Todos tienen código abierto y un caso de estudio con el problema, lo que construí y por qué. Los que están publicados tienen demo en vivo.",
           en: "All of them have open code and a case study with the problem, what I built and why. The published ones have a live demo.",
         })} />
 
-      <div className="grid gap-4 sm:gap-6">
-        <BigCard p={lead} label={t(lead.label)} />
-        <BigCard p={second} label={t(second.label)} flip />
+      <div className="grid gap-20 sm:gap-28">
+        {featured.map((p, i) => <Featured key={p.slug} p={p} lead={i === 0} />)}
       </div>
 
-      {/* Bento: Mi Semestre alto con sus pantallas, los otros dos apilados. */}
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:mt-6 sm:gap-6 lg:grid-cols-[1.15fr_1fr]">
-        <Reveal className="h-full">
-          <article className="group relative flex h-full flex-col rounded-[20px] border border-line bg-surface p-5 transition-[border-color] duration-300 hover:border-ink-faint sm:p-8">
-            <div className="grid grid-cols-[1.4fr_1fr] gap-3">
-              <div className="overflow-hidden rounded-xl"><Shot src={semestre.image} alt={semestre.name} className="transition-transform duration-700 group-hover:scale-[1.02]" /></div>
-              <div className="grid gap-3">
-                {(semestre.gallery ?? []).slice(0, 2).map((src) => (
-                  <div key={src} className="overflow-hidden rounded-xl"><Shot src={src} alt="" /></div>
-                ))}
-              </div>
-            </div>
-            <p className="mt-5 text-sm font-semibold text-accent sm:mt-6">{t(semestre.label)}</p>
-            <h3 className="mt-1 font-wide text-3xl font-extrabold tracking-[-0.03em]"><CaseLink p={semestre}>{semestre.name}</CaseLink></h3>
-            <p className="mt-3 flex-1 leading-relaxed text-ink-soft">{t(semestre.tagline)}</p>
-            <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-5">{semestre.stack.slice(0, 6).map((s) => <Chip key={s}>{s}</Chip>)}</div>
-            <ExtLinks p={semestre} className="mt-6" />
-          </article>
-        </Reveal>
-        <div className="grid gap-4 sm:gap-6 lg:grid-rows-2">
-          {side.map((p, i) => (
-            <Reveal key={p.slug} delay={0.08 * (i + 1)} className="h-full">
-              <article className="group relative grid h-full grid-cols-[6.5rem_1fr] items-start gap-4 rounded-[20px] border border-line bg-surface p-4 transition-[border-color] duration-300 hover:border-ink-faint sm:grid-cols-[0.9fr_1fr] sm:items-center sm:gap-5 sm:p-6">
-                <div className="overflow-hidden rounded-xl">
-                  <Shot src={p.thumb ?? p.image} alt={p.name} className="transition-transform duration-700 group-hover:scale-[1.03]" />
-                </div>
-                <div>
-                  <p className="text-sm text-ink-faint">{t(p.kind)}</p>
-                  <h3 className="mt-1 font-wide text-2xl font-extrabold tracking-[-0.03em]"><CaseLink p={p}>{p.name}</CaseLink></h3>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-soft sm:mt-2">{t(p.tagline)}</p>
-                  <ExtLinks p={p} className="sm:mt-4" />
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-
-      {extra.length > 0 && (
-        <div className="mt-4 grid gap-4 sm:mt-6 sm:gap-6">
-          {extra.map((p, i) => (
-            <BigCard key={p.slug} p={p} label={p.label ? t(p.label) : t(p.kind)} flip={i % 2 === 0} />
-          ))}
-        </div>
-      )}
-
-      <Reveal className="mt-12 sm:mt-16">
-        <h3 className="mb-2 font-wide text-xl font-bold">{t({ es: "Más casos de estudio", en: "More case studies" })}</h3>
-        <ul onMouseMove={track} onMouseLeave={() => setPreview(null)}>
+      <div className="mt-20 sm:mt-28">
+        <h3 className="font-cond text-[clamp(2rem,7vw,3rem)] leading-[0.95]">{t({ es: "Más casos de estudio", en: "More case studies" })}</h3>
+        <ul className="mt-6 grid gap-x-10 sm:grid-cols-2">
           {rest.map((p) => (
-            <li key={p.slug} onMouseEnter={(e) => { if (!preview) track(e, true); setPreview(p.image); }} className="group relative grid gap-1 border-b border-line py-4 sm:grid-cols-[14rem_1fr_auto] sm:items-center sm:gap-8">
-              <CaseLink p={p} className="font-wide text-xl font-extrabold sm:text-2xl tracking-[-0.03em] transition-colors group-hover:text-accent">{p.name}</CaseLink>
-              <div>
-                <p className="text-ink-soft">{t(p.tagline)}</p>
-                <p className="mt-1 hidden font-mono text-xs text-ink-faint sm:block">{p.stack.join(", ")}</p>
+            <li key={p.slug} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-t border-line py-5 sm:grid-cols-[9rem_minmax(0,1fr)]">
+              <Link to={caseUrl(p)} tabIndex={-1} aria-hidden className="group block self-start">
+                <Shot src={p.thumb ?? p.image} ratio="aspect-[4/3]" hover />
+              </Link>
+              <div className="min-w-0">
+                <h4 className="text-xl font-bold leading-tight tracking-tight">
+                  <Link to={caseUrl(p)} className="hover:text-accent-text">{p.name}</Link>
+                </h4>
+                <p className="mt-1.5 text-[0.95rem] leading-relaxed text-ink-soft">{t(p.tagline)}</p>
+                <ExtLinks p={p} className="mt-1" />
               </div>
-              <ExtLinks p={p} />
             </li>
           ))}
         </ul>
-        {/* Vista previa que sigue al cursor, a un lado, para no tapar lo que estás leyendo. Solo con mouse. */}
-        <AnimatePresence>
-          {preview && (
-            <motion.img key="preview" src={preview} alt="" aria-hidden style={{ x, y }}
-              initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.92 }} transition={{ duration: 0.18 }}
-              className="pointer-events-none fixed left-0 top-0 z-40 hidden aspect-[16/10] w-64 rounded-xl bg-paper object-cover object-top shadow-[0_24px_48px_-20px_rgb(10_10_20/0.55)] ring-1 ring-line [@media(hover:hover)]:lg:block" />
-          )}
-        </AnimatePresence>
-      </Reveal>
+      </div>
     </section>
   );
 }

@@ -93,10 +93,16 @@ export function CopyEmail({ className = "" }) {
 }
 
 // Captura real de un proyecto, sin marco de navegador falso.
-export function Shot({ src, alt, className = "" }) {
+// focus ("x% y%"): en el celular se acerca a ese punto, para que el detalle se lea a 360 px.
+// contain: la pantalla entera, sin recortar (galería del caso).
+export function Shot({ src, alt = "", focus, ratio = "aspect-[16/10]", contain = false, hover = false, className = "" }) {
+  const fit = contain ? "object-contain" : "object-cover object-top";
+  const zoom = focus ? "scale-[1.65] lg:scale-100" : "";
+  const lift = hover ? "transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] lg:group-hover:scale-[1.025]" : "";
   return (
     <div className={`overflow-hidden rounded-xl bg-surface ring-1 ring-line ${className}`}>
-      <img src={src} alt={alt} loading="lazy" className="block aspect-[16/10] w-full object-cover object-top" />
+      <img src={src} alt={alt} loading="lazy" decoding="async" style={focus ? { objectPosition: focus, transformOrigin: focus } : undefined}
+        className={`block w-full ${ratio} ${fit} ${zoom} ${lift}`} />
     </div>
   );
 }

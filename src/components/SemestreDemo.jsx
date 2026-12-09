@@ -13,7 +13,8 @@ const LIMIT = Math.floor((HOURS * 0.2) / 2);
 const neededOnFinal = (grades) =>
   (PASSING - grades.reduce((acc, g) => acc + (g.score * g.weight) / 100, 0)) / (FINAL_WEIGHT / 100);
 
-export default function SemestreDemo() {
+// bare: sin marco ni título, cuando va dentro de un desplegable que ya lo dice.
+export default function SemestreDemo({ bare = false }) {
   const { t } = usePrefs();
   const reduce = useReducedMotion();
   const [grades, setGrades] = useState([
@@ -39,9 +40,9 @@ export default function SemestreDemo() {
   const setScore = (id, score) => setGrades((gs) => gs.map((g) => (g.id === id ? { ...g, score } : g)));
 
   return (
-    <figure className="rounded-[20px] border border-line bg-surface p-4 sm:p-6">
+    <figure className={bare ? "p-2" : "rounded-[20px] border border-line bg-surface p-4 sm:p-6"}>
       <figcaption className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-        <span className="text-sm font-semibold">{t({ es: "Mueve las notas: así funciona Mi Semestre", en: "Move the grades: this is how Mi Semestre works" })}</span>
+        {!bare && <span className="text-sm font-semibold">{t({ es: "Mueve las notas: así funciona Mi Semestre", en: "Move the grades: this is how Mi Semestre works" })}</span>}
         <span className="font-mono text-xs text-ink-faint">{t({ es: "Cálculo · 25 %", en: "Calculus · 25%" })}</span>
       </figcaption>
 
