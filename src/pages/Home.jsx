@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Link } from "react-router";
 import { Graph, Plus } from "@phosphor-icons/react";
 import { certs, facts, me, principles, projects, skills, timeline } from "../content";
@@ -21,7 +21,6 @@ export default function Home() {
       <Work />
       <Skills />
       <About />
-      <Journey />
       <Contact />
     </>
   );
@@ -348,99 +347,96 @@ function SkillMatches({ active, refs, compact = false }) {
   );
 }
 
+// Sobre mí y la trayectoria en una sola sección: quién es, cómo trabaja y por dónde ha pasado.
 function About() {
   const { t } = usePrefs();
   return (
-    <section id="sobre-mi" className={`${wrap} grid grid-cols-1 gap-12 py-24 sm:py-32 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20`}>
-      <Reveal className="lg:sticky lg:top-24 lg:self-start">
-        <img src="/manuel.jpg" alt={me.name} loading="lazy"
-          className="aspect-[4/5] w-full max-w-md rounded-[20px] object-cover object-[50%_25%] ring-1 ring-line" />
-        <p className="mt-4 text-sm text-ink-faint">{t(me.offscreen)}</p>
-      </Reveal>
-      <div>
-        <SectionHead title={t({ es: "Aprendo construyendo y enseñando", en: "I learn by building and teaching" })} className="mb-8 sm:mb-8" />
-        <Reveal className="space-y-5 text-lg leading-relaxed text-ink-soft">
-          {t(me.about).map((para) => <p key={para} className="max-w-[60ch] text-pretty">{para}</p>)}
-        </Reveal>
-        <div className="mt-12 grid gap-8">
-          {principles.map((p, i) => (
-            <Reveal key={i} delay={i * 0.06} className="grid gap-2 border-l-[3px] border-accent pl-5">
-              <h3 className="font-wide text-xl font-bold tracking-tight">{t(p.title)}</h3>
-              <p className="max-w-[58ch] leading-relaxed text-ink-soft">{t(p.body)}</p>
-            </Reveal>
-          ))}
+    <section id="sobre-mi" className="wrap py-16 sm:py-24 lg:py-32">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+        <figure className="lg:sticky lg:top-24 lg:self-start">
+          <img src="/manuel.jpg" alt="" loading="lazy" decoding="async" width="480" height="600"
+            className="aspect-[4/5] w-full max-w-[15rem] rounded-2xl object-cover object-[50%_25%] sm:max-w-xs lg:max-w-sm" />
+          <figcaption className="mt-4 text-[0.95rem] text-ink-soft">{t(me.offscreen)}</figcaption>
+        </figure>
+        <div>
+          <SectionHead title={t({ es: "Aprendo construyendo y enseñando", en: "I learn by building and teaching" })} className="sm:mb-8" />
+          <div className="space-y-5 text-lg leading-relaxed text-ink-soft">
+            {t(me.about).map((para) => <p key={para} className="max-w-[60ch] text-pretty">{para}</p>)}
+          </div>
+          <dl className="mt-12 grid gap-8 border-t border-line pt-8 lg:grid-cols-3 lg:gap-8">
+            {principles.map((p) => (
+              <div key={p.title.es}>
+                <dt className="text-lg font-bold leading-snug tracking-tight">{t(p.title)}</dt>
+                <dd className="mt-2 leading-relaxed text-ink-soft">{t(p.body)}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
+      <Journey />
     </section>
   );
 }
 
-// Trayectoria como línea de metro: se dibuja a medida que bajas.
+// Trayectoria como cable vertical con sus estaciones. Quieto: se lee, no se anima.
 function Journey() {
   const { t } = usePrefs();
   const [showCerts, setShowCerts] = useState(false);
-  const line = useRef(null);
-  const { scrollYProgress } = useScroll({ target: line, offset: ["start 75%", "end 60%"] });
-  const grow = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
-
   return (
-    <section id="trayectoria" className="border-t border-line bg-surface">
-      <div className={`${wrap} py-24 sm:py-32`}>
-        <SectionHead title={t({ es: "Trayectoria", en: "Journey" })} kicker={t({ es: "De la estación más reciente a la primera.", en: "From the latest station back to the first." })} />
+    <div id="trayectoria" className="mt-20 sm:mt-28">
+      <h3 className="font-cond text-[clamp(2.4rem,8vw,4rem)] leading-[0.9]">{t({ es: "Trayectoria", en: "Journey" })}</h3>
+      <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-ink-soft">{t({ es: "De la estación más reciente a la primera.", en: "From the latest station back to the first." })}</p>
 
-        <ol ref={line} className="relative ml-1.5 sm:ml-[9.5rem]">
-          <span className="absolute left-0 top-2 bottom-2 w-[6px] -translate-x-1/2 rounded-full bg-line" aria-hidden />
-          <motion.span className="absolute left-0 top-2 bottom-2 w-[6px] -translate-x-1/2 origin-top rounded-full bg-accent" style={{ scaleY: grow }} aria-hidden />
-          {timeline.map((e, i) => (
-            <Reveal as="li" key={i} delay={0.04 * i} className="relative pb-12 pl-9 last:pb-0">
-              <span className={`absolute left-0 top-1.5 -translate-x-1/2 rounded-full border-[3.5px] border-accent ${e.highlight ? "size-6 bg-accent ring-4 ring-surface" : "size-5 bg-surface"}`} aria-hidden />
-              <p className="font-mono text-xs text-ink-faint sm:absolute sm:-left-[9.5rem] sm:top-2 sm:w-28 sm:text-right">{t(e.when)}</p>
-              <h3 className="mt-1 font-wide text-xl font-bold tracking-tight sm:mt-0">{t(e.title)}</h3>
-              <p className="text-sm font-semibold text-ink-soft">{t(e.org)}</p>
-              <p className="mt-2 max-w-[62ch] leading-relaxed text-ink-soft">{t(e.body)}</p>
-              {e.link?.startsWith("http") ? (
-                <a href={safeUrl(e.link)} {...ext} className="group mt-1 inline-flex items-center gap-1.5 py-2.5 text-sm font-semibold text-accent">
-                  {t({ es: "Verificar certificado", en: "Verify certificate" })} <Arrow up />
-                </a>
-              ) : e.link && (
-                <Link to={e.link} className="group mt-1 inline-flex items-center gap-1.5 py-2.5 text-sm font-semibold text-accent">
-                  {t({ es: "Ver el caso", en: "See the case" })} <Arrow />
-                </Link>
-              )}
-            </Reveal>
-          ))}
-        </ol>
+      <ol className="relative mt-10 sm:ml-[9.5rem]">
+        <span aria-hidden className="absolute left-[6.25px] top-2 bottom-2 w-[1.5px] bg-ink/85" />
+        {timeline.map((e, i) => (
+          <li key={i} className="relative pb-10 pl-10 last:pb-0">
+            <span className="absolute left-0 top-1.5"><Station on={e.highlight} /></span>
+            <p className="font-data text-sm text-ink-soft sm:absolute sm:-left-[9.5rem] sm:top-1 sm:w-28 sm:text-right">{t(e.when)}</p>
+            <h4 className="mt-1 text-xl font-bold leading-snug tracking-tight sm:mt-0">{t(e.title)}</h4>
+            <p className="text-[0.95rem] font-semibold text-ink-soft">{t(e.org)}</p>
+            <p className="mt-2 max-w-[62ch] leading-relaxed text-ink-soft">{t(e.body)}</p>
+            {e.link?.startsWith("http") ? (
+              <a href={safeUrl(e.link)} {...ext} className="group mt-1 inline-flex min-h-11 items-center gap-1.5 text-[0.95rem] font-semibold text-accent-text">
+                {t({ es: "Verificar certificado", en: "Verify certificate" })} <Arrow up />
+              </a>
+            ) : e.link && (
+              <Link to={e.link} className="group mt-1 inline-flex min-h-11 items-center gap-1.5 text-[0.95rem] font-semibold text-accent-text">
+                {t({ es: "Ver el caso", en: "See the case" })} <Arrow />
+              </Link>
+            )}
+          </li>
+        ))}
+      </ol>
 
-        <Reveal className="mt-20">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h3 className="font-wide text-2xl font-bold tracking-tight">{t({ es: "Certificaciones", en: "Certifications" })}</h3>
-              <p className="mt-1 text-sm text-ink-soft">{t({ es: "Las que tienen enlace se pueden verificar con un clic.", en: "Linked ones can be verified in one click." })}</p>
-            </div>
-            <button onClick={() => setShowCerts((s) => !s)} aria-expanded={showCerts}
-              className="rounded-full px-4 py-2.5 text-sm font-semibold ring-1 ring-line transition-colors hover:ring-ink active:scale-[0.98]">
-              {showCerts ? t({ es: "Ver menos", en: "Show less" }) : t({ es: `Ver las ${certs.length}`, en: `Show all ${certs.length}` })}
-            </button>
+      <div className="mt-16 border-t border-line pt-8 sm:mt-20">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h4 className="text-2xl font-bold tracking-tight">{t({ es: "Certificaciones", en: "Certifications" })}</h4>
+            <p className="mt-1 text-[0.95rem] text-ink-soft">{t({ es: "Las que tienen enlace se pueden verificar con un clic.", en: "Linked ones can be verified in one click." })}</p>
           </div>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-            {(showCerts ? certs : certs.slice(0, 4)).map((c) => (
-              <motion.li layout key={c.name} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-                className="flex items-start justify-between gap-4 rounded-xl bg-paper p-4 ring-1 ring-line">
-                <div>
-                  <p className="font-semibold leading-snug">{c.name}</p>
-                  <p className="mt-0.5 text-sm text-ink-faint">{c.by}{c.year && `, ${c.year}`}</p>
-                </div>
-                {safeUrl(c.url) && (
-                  <a href={safeUrl(c.url)} {...ext} className="group -my-2 inline-flex shrink-0 items-center gap-1 py-2.5 text-sm font-semibold text-accent">
-                    {t({ es: "Verificar", en: "Verify" })} <Arrow up />
-                  </a>
-                )}
-              </motion.li>
-            ))}
-          </ul>
-        </Reveal>
+          <button type="button" onClick={() => setShowCerts((s) => !s)} aria-expanded={showCerts} aria-controls="certs"
+            className="min-h-11 rounded-full px-4 text-[0.95rem] font-semibold ring-[1.5px] ring-inset ring-line transition-[box-shadow,transform] hover:ring-ink active:scale-[0.97]">
+            {showCerts ? t({ es: "Ver menos", en: "Show less" }) : t({ es: `Ver las ${certs.length}`, en: `Show all ${certs.length}` })}
+          </button>
+        </div>
+        <ul id="certs" className="mt-6 grid gap-x-8 sm:grid-cols-2">
+          {(showCerts ? certs : certs.slice(0, 4)).map((c) => (
+            <li key={c.name} className="flex items-start justify-between gap-4 border-t border-line py-4">
+              <div>
+                <p className="font-semibold leading-snug">{c.name}</p>
+                <p className="mt-0.5 text-sm text-ink-soft">{c.by}{c.year && `, ${c.year}`}</p>
+              </div>
+              {safeUrl(c.url) && (
+                <a href={safeUrl(c.url)} {...ext} className="group -my-2 inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-semibold text-accent-text">
+                  {t({ es: "Verificar", en: "Verify" })} <Arrow up />
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
       </div>
-    </section>
+    </div>
   );
 }
 
