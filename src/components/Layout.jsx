@@ -179,7 +179,7 @@ function Toggles() {
   const { t, lang, theme, toggleLang, toggleTheme } = usePrefs();
   return (
     <>
-      <IconBtn onClick={toggleLang} label={t({ es: "Switch to English", en: "Cambiar a español" })}>
+      <IconBtn onClick={toggleLang} label={t({ es: "Switch to English", en: "Cambiar a español" })} lang={lang === "es" ? "en" : "es"}>
         <span className="font-data text-xs font-medium">{lang === "es" ? "EN" : "ES"}</span>
       </IconBtn>
       <IconBtn onClick={toggleTheme} label={t({ es: "Cambiar tema", en: "Toggle theme" })}>
@@ -319,7 +319,7 @@ function MenuSheet({ open, onClose }) {
       </nav>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <Segmented label={t({ es: "Idioma", en: "Language" })} value={lang} onChange={toggleLang}
-          options={[["es", "Español"], ["en", "English"]]} />
+          options={[["es", "Español", "es"], ["en", "English", "en"]]} />
         <Segmented label={t({ es: "Tema", en: "Theme" })} value={theme} onChange={toggleTheme}
           options={[["light", t({ es: "Claro", en: "Light" })], ["dark", t({ es: "Oscuro", en: "Dark" })]]} />
       </div>
@@ -333,8 +333,8 @@ function Segmented({ label, value, onChange, options }) {
     <div role="group" aria-label={label}>
       <p className="mb-2 text-sm font-semibold text-ink-soft">{label}</p>
       <div className="grid grid-cols-2 gap-1 rounded-full bg-surface p-1">
-        {options.map(([v, name]) => (
-          <button key={v} type="button" aria-pressed={v === value} onClick={(e) => v !== value && onChange(e)}
+        {options.map(([v, name, lang]) => (
+          <button key={v} type="button" lang={lang} aria-pressed={v === value} onClick={(e) => v !== value && onChange(e)}
             className={`min-h-11 rounded-full text-[0.95rem] font-semibold transition-colors ${v === value ? "bg-ink text-paper" : "text-ink-soft hover:text-ink"}`}>
             {name}
           </button>
