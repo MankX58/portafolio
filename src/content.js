@@ -56,7 +56,7 @@ export const projects = [
     },
     image: "/shots/esman.png",
     gallery: ["/shots/esman-catalogo.png", "/shots/esman-cotizar.jpg", "/shots/esman-login.jpg"],
-    live: "https://velare-red.vercel.app",
+    live: "https://esmanparfum.vercel.app",
     repo: "https://github.com/MankX58/esmanparfum",
     stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Neon Postgres", "Auth0", "Wompi", "Vercel"],
     metrics: [
@@ -398,7 +398,7 @@ export const projects = [
     },
     image: "/shots/semestre-horario.jpg",
     gallery: ["/shots/semestre-hoy.jpg", "/shots/semestre-notas.jpg", "/shots/semestre-faltas.jpg", "/shots/semestre-agenda.jpg", "/shots/semestre-enfoque.jpg"],
-    live: "https://gestion-universitaria-fikx.vercel.app",
+    live: "https://misemestre.vercel.app",
     repo: "https://github.com/manelguvi300-max/student-planner-and-grades",
     stack: ["Next.js 16", "React 19", "TypeScript", "Server Actions", "Drizzle ORM", "PostgreSQL", "Better Auth", "pdf.js", "PWA", "Tailwind CSS 4"],
     metrics: [

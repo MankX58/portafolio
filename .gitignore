@@ -59,10 +59,36 @@ test-results/
 Thumbs.db
 Desktop.ini
 
-# Claude files and local configuration
+# AI tools and local agent configuration
 .claude/
 .claude-*
 CLAUDE.md
 claude.md
+.cursor/
+.cursorignore
+.cursorindexingignore
+.cursorrules
+.copilot/
+.github/copilot-instructions.md
+.github/prompts/
+.github/agents/
+.github/skills/
+.aider*
+.continue/
+.cline/
+.roo/
+.windsurf/
+.codeium/
+.tabnine/
+.qodo/
+.augment/
+.gemini/
+GEMINI.md
+.ai/
+.ai-*
+AI.md
+AGENTS.md
 .mcp.json
+mcp.json
+*.prompt.md
 
