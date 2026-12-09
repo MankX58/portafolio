@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer, defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -42,14 +42,9 @@ const prerender = {
     try {
       const { render } = await server.ssrLoadModule("/src/entry-server.jsx");
       const base = readFileSync("dist/index.html", "utf8");
-      // La letra de los titulares se pide de una vez, junto con el CSS: así cambia antes de que la página se mueva.
-      const font = readdirSync("dist/assets").find((f) => /^archivo-latin.*\.woff2$/.test(f));
-      const head = font ? `<link rel="preload" href="/assets/${font}" as="font" type="font/woff2" crossorigin>
-  </head>` : "</head>";
       // Los estilos en línea los bloquearía la CSP: el cuadro inicial va sin ellos y React los pone al montar.
       const page = (html, url) => html
         .replace('<html lang="es">', () => `<html lang="es" data-ruta="${url}">`)
-        .replace("</head>", () => head)
         .replace('<div id="root"></div>', () => `<div id="root">${render(url).replace(/ style="[^"]*"/g, "")}</div>`);
       writeFileSync("dist/index.html", page(base, "/"));
       for (const p of projects) {
