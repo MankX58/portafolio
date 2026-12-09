@@ -1,10 +1,12 @@
-import { useEffect } from "react";
+import { lazy, useEffect } from "react";
 import { Link, useParams } from "react-router";
 import { me, projects } from "../content";
 import { usePrefs } from "../prefs";
 import { useSheet } from "../components/Layout";
 import { Arrow, Button, CableRule, Shot, ext, safeUrl } from "../components/ui";
-import NotFound from "./NotFound";
+
+// Un caso que no existe muestra la 404, que se baja aparte (lleva su propia animación).
+const NotFound = lazy(() => import("./NotFound"));
 
 export default function Project() {
   const { slug } = useParams();

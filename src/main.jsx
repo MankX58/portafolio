@@ -5,16 +5,17 @@ import { LazyMotion, MotionConfig } from "motion/react";
 import { PrefsProvider } from "./prefs";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
+import Project from "./pages/Project";
 import "./index.css";
-// La portada va en el archivo principal; el caso de estudio y la 404 se bajan solo si se visitan.
-const Project = lazy(() => import("./pages/Project"));
+// La 404 (con su animación) se baja solo si hace falta. El caso va en el archivo principal: es la página
+// a la que más se llega por un enlace compartido y así no espera una segunda descarga.
 const NotFound = lazy(() => import("./pages/NotFound"));
 const features = () => import("./motion-features").then((r) => r.default);
 
 // Sin fundido entre páginas: la nueva aparece al instante y así «atrás» puede devolver la posición exacta.
 function AppRoutes() {
   return (
-    <Suspense>
+    <Suspense fallback={<div className="min-h-dvh" />}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/proyectos/:slug" element={<Project />} />
