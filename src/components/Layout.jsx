@@ -330,7 +330,7 @@ function CvSheet({ open, onClose }) {
       <ul className="mt-4 grid gap-2">
         {files.map(([k, name], i) => (
           <li key={k}>
-            <a href={me.cv[k]} download onClick={onClose} data-autofocus={i === 0 || undefined}
+            <a href={me.cv[k]} {...ext} onClick={onClose} data-autofocus={i === 0 || undefined}
               className="group flex min-h-16 items-center justify-between gap-4 rounded-2xl px-4 ring-1 ring-line transition-[box-shadow,transform] hover:ring-ink active:scale-[0.99]">
               <span>
                 <span className="block font-semibold">{name}</span>
