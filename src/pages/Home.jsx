@@ -9,8 +9,8 @@ import { useSheet } from "../components/Layout";
 import { Arrow, Button, Cabin, CableRule, SectionHead, Shot, Station, ext, pic, safeUrl } from "../components/ui";
 
 
-// En el celular la captura se acerca a lo que prueba el proyecto. Mis Finanzas y Mi Semestre no: su portada es una pieza con texto y acercarla lo cortaría.
-const focus = { "esman-parfum": "72% 40%", "dilo-con-hechos": "80% 38%", blissens: "40% 70%" };
+// En el celular la captura se acerca a lo que prueba el proyecto. Los que no están aquí tienen de portada una pieza con texto: acercarla la cortaría.
+const focus = { "esman-parfum": "72% 40%", "dilo-con-hechos": "80% 38%" };
 
 export default function Home() {
   const { t, lang } = usePrefs();

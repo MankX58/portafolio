@@ -175,7 +175,7 @@ export const projects = [
       es: "Panel para una clínica odontológica: lee la agenda en Excel y arma cada día la lista de pacientes por recuperar con la regla 3-7-15.",
       en: "Dashboard for a dental clinic: it reads the Excel schedule and builds the daily list of patients to win back with the 3-7-15 rule.",
     },
-    image: "/shots/blissens.jpg",
+    image: "/shots/blissens-preview.jpg",
     thumb: "/shots/blissens-thumb.jpg",
     gallery: ["/shots/blissens-hoy.jpg", "/shots/blissens-agenda.jpg", "/shots/blissens-indicadores.jpg", "/shots/blissens-pacientes.jpg", "/shots/blissens-campanas.jpg"],
     live: "https://blissens-flow.vercel.app",
