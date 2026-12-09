@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate } from "react-router";
 import { me, projects } from "../content";
 import { usePrefs } from "../prefs";
 import { List, MagnifyingGlass, Moon, Sun, X } from "@phosphor-icons/react";
-import { Arrow, useCopyEmail } from "./ui";
+import { Arrow, ext, openExternal, safeUrl, useCopyEmail } from "./ui";
 
 const sections = [
   ["proyectos", { es: "Proyectos", en: "Work" }],
@@ -210,8 +210,8 @@ function Footer() {
           © {new Date().getFullYear()} {me.name} · {t({ es: "Diseñado y programado por mí con React, Tailwind y React Router.", en: "Designed and coded by me with React, Tailwind and React Router." })}
         </p>
         <div className="flex gap-6">
-          <a className="py-2.5 hover:text-ink" href={me.github} target="_blank" rel="noreferrer">GitHub</a>
-          <a className="py-2.5 hover:text-ink" href={me.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          <a className="py-2.5 hover:text-ink" href={safeUrl(me.github)} {...ext}>GitHub</a>
+          <a className="py-2.5 hover:text-ink" href={safeUrl(me.linkedin)} {...ext}>LinkedIn</a>
           <a className="py-2.5 hover:text-ink" href={`mailto:${me.email}`}>Email</a>
         </div>
       </div>
@@ -232,10 +232,10 @@ function Palette({ close }) {
     ...projects.map((p) => ({ label: p.name, hint: t(p.kind), run: () => navigate(`/proyectos/${p.slug}`) })),
     ...sections.map(([id, label]) => ({ label: t(label), hint: t({ es: "Sección", en: "Section" }), run: () => navigate(`/#${id}`) })),
     { label: t({ es: "Copiar correo", en: "Copy email" }), hint: me.email, run: copy },
-    { label: t({ es: "Descargar CV (ES)", en: "Download CV (ES)" }), hint: "PDF", run: () => open(me.cv.es) },
-    { label: t({ es: "Descargar CV (EN)", en: "Download CV (EN)" }), hint: "PDF", run: () => open(me.cv.en) },
-    { label: "GitHub", hint: "MankX58", run: () => open(me.github) },
-    { label: "LinkedIn", hint: me.name, run: () => open(me.linkedin) },
+    { label: t({ es: "Descargar CV (ES)", en: "Download CV (ES)" }), hint: "PDF", run: () => openExternal(me.cv.es) },
+    { label: t({ es: "Descargar CV (EN)", en: "Download CV (EN)" }), hint: "PDF", run: () => openExternal(me.cv.en) },
+    { label: "GitHub", hint: "MankX58", run: () => openExternal(me.github) },
+    { label: "LinkedIn", hint: me.name, run: () => openExternal(me.linkedin) },
     { label: lang === "es" ? "Switch to English" : "Cambiar a español", hint: "ES / EN", run: toggleLang },
     { label: t({ es: "Cambiar tema", en: "Toggle theme" }), hint: t({ es: "Claro / oscuro", en: "Light / dark" }), run: toggleTheme },
   ], [lang]); // eslint-disable-line react-hooks/exhaustive-deps

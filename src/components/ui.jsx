@@ -7,6 +7,8 @@ import { usePrefs } from "../prefs";
 
 const ease = [0.16, 1, 0.3, 1];
 
+export { ext, openExternal, safeUrl } from "../links";
+
 export function Reveal({ children, delay = 0, className = "", as = "div" }) {
   const M = motion[as];
   return (

@@ -9,9 +9,8 @@
     <meta property="og:description" content="React · Next.js · TypeScript · Node.js · Python. Proyectos en producción, soluciones con IA y casos de estudio." />
     <meta property="og:image" content="/shots/esman.png" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23151515'/><circle cx='9' cy='22' r='3' fill='%231f44d6'/><circle cx='23' cy='10' r='3' fill='%23f2f2ef'/><path d='M9 22 L16 14 L23 10' stroke='%23f2f2ef' stroke-width='2' fill='none'/></svg>" />
-    <script>
-      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
-    </script>
+    <!-- Tema guardado antes de pintar. Si cambias este script, actualiza su hash en la CSP de vercel.json (el build avisa). -->
+    <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
   </head>
   <body>
     <div id="root"></div>

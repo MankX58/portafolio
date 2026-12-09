@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { Link, useParams } from "react-router";
 import { me, projects } from "../content";
 import { usePrefs } from "../prefs";
-import { Arrow, Button, Chip, Reveal, Shot } from "../components/ui";
+import { Arrow, Button, Chip, Reveal, Shot, ext, safeUrl } from "../components/ui";
 import NotFound from "./NotFound";
 
 export default function Project() {
@@ -37,8 +37,8 @@ export default function Project() {
             className="mt-6 max-w-2xl text-xl leading-relaxed text-ink-soft text-pretty">{t(p.tagline)}</motion.p>
         </div>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="flex flex-wrap gap-3 lg:justify-end">
-          {p.live && <Button href={p.live} target="_blank" rel="noreferrer">{t({ es: "Ver en vivo", en: "Live site" })} <Arrow up /></Button>}
-          <Button href={p.repo} target="_blank" rel="noreferrer" variant={p.live ? "ghost" : "primary"}>{t({ es: "Código en GitHub", en: "Code on GitHub" })} <Arrow up /></Button>
+          {safeUrl(p.live) && <Button href={safeUrl(p.live)} {...ext}>{t({ es: "Ver en vivo", en: "Live site" })} <Arrow up /></Button>}
+          <Button href={safeUrl(p.repo)} {...ext} variant={safeUrl(p.live) ? "ghost" : "primary"}>{t({ es: "Código en GitHub", en: "Code on GitHub" })} <Arrow up /></Button>
         </motion.div>
       </header>
 

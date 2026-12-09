@@ -3,9 +3,11 @@ import { flushSync } from "react-dom";
 
 const Prefs = createContext(null);
 
-function stored(key, fallback) {
+// Solo valores conocidos: un "fr" o un "azul" guardado por otra app no debe romper el sitio.
+function stored(key, allowed, fallback) {
   try {
-    return localStorage.getItem(key) ?? fallback;
+    const v = localStorage.getItem(key);
+    return allowed.includes(v) ? v : fallback;
   } catch {
     return fallback;
   }
@@ -18,9 +20,9 @@ function save(key, value) {
 }
 
 export function PrefsProvider({ children }) {
-  const [lang, setLang] = useState(() => stored("lang", navigator.language?.startsWith("es") ? "es" : "en"));
+  const [lang, setLang] = useState(() => stored("lang", ["es", "en"], navigator.language?.startsWith("es") ? "es" : "en"));
   const [theme, setTheme] = useState(() =>
-    stored("theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+    stored("theme", ["light", "dark"], matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
   );
 
   useEffect(() => {

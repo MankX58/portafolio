@@ -5,7 +5,7 @@ import { Graph } from "@phosphor-icons/react";
 import { certs, facts, me, principles, projects, skills, timeline } from "../content";
 import { usePrefs } from "../prefs";
 import SemestreDemo from "../components/SemestreDemo";
-import { Arrow, Button, Chip, CopyEmail, CountUp, Reveal, SectionHead, Shot } from "../components/ui";
+import { Arrow, Button, Chip, CopyEmail, CountUp, Reveal, SectionHead, Shot, ext, safeUrl } from "../components/ui";
 
 const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 const wrap = "mx-auto max-w-6xl px-4 sm:px-6";
@@ -98,12 +98,12 @@ function ExtLinks({ p, className = "" }) {
   const { t } = usePrefs();
   return (
     <div className={`relative z-10 flex flex-wrap items-center gap-x-5 text-sm ${className}`}>
-      {p.live && (
-        <a href={p.live} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1.5 py-2.5 font-semibold hover:text-accent">
+      {safeUrl(p.live) && (
+        <a href={safeUrl(p.live)} {...ext} className="group inline-flex items-center gap-1.5 py-2.5 font-semibold hover:text-accent">
           {t({ es: "Ver en vivo", en: "Live site" })} <Arrow up />
         </a>
       )}
-      <a href={p.repo} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1.5 py-2.5 text-ink-soft hover:text-ink">
+      <a href={safeUrl(p.repo)} {...ext} className="group inline-flex items-center gap-1.5 py-2.5 text-ink-soft hover:text-ink">
         {t({ es: "Código", en: "Code" })} <Arrow up />
       </a>
     </div>
@@ -407,7 +407,7 @@ function Journey() {
               <p className="text-sm font-semibold text-ink-soft">{t(e.org)}</p>
               <p className="mt-2 max-w-[62ch] leading-relaxed text-ink-soft">{t(e.body)}</p>
               {e.link?.startsWith("http") ? (
-                <a href={e.link} target="_blank" rel="noreferrer" className="group mt-1 inline-flex items-center gap-1.5 py-2.5 text-sm font-semibold text-accent">
+                <a href={safeUrl(e.link)} {...ext} className="group mt-1 inline-flex items-center gap-1.5 py-2.5 text-sm font-semibold text-accent">
                   {t({ es: "Verificar certificado", en: "Verify certificate" })} <Arrow up />
                 </a>
               ) : e.link && (
@@ -438,8 +438,8 @@ function Journey() {
                   <p className="font-semibold leading-snug">{c.name}</p>
                   <p className="mt-0.5 text-sm text-ink-faint">{c.by}{c.year && `, ${c.year}`}</p>
                 </div>
-                {c.url && (
-                  <a href={c.url} target="_blank" rel="noreferrer" className="group -my-2 inline-flex shrink-0 items-center gap-1 py-2.5 text-sm font-semibold text-accent">
+                {safeUrl(c.url) && (
+                  <a href={safeUrl(c.url)} {...ext} className="group -my-2 inline-flex shrink-0 items-center gap-1 py-2.5 text-sm font-semibold text-accent">
                     {t({ es: "Verificar", en: "Verify" })} <Arrow up />
                   </a>
                 )}
@@ -474,8 +474,8 @@ function Contact() {
       <Reveal delay={0.1} className="mt-10 flex flex-wrap items-center gap-3">
         <Button href={`mailto:${me.email}`} variant="accent">{t({ es: "Escribirme", en: "Email me" })} <Arrow /></Button>
         <Button href={me.cv[lang]} variant="ghost" download>{t({ es: "Descargar CV", en: "Download CV" })}</Button>
-        <Button href={me.linkedin} variant="ghost" target="_blank" rel="noreferrer">LinkedIn <Arrow up /></Button>
-        <Button href={me.github} variant="ghost" target="_blank" rel="noreferrer">GitHub <Arrow up /></Button>
+        <Button href={safeUrl(me.linkedin)} variant="ghost" {...ext}>LinkedIn <Arrow up /></Button>
+        <Button href={safeUrl(me.github)} variant="ghost" {...ext}>GitHub <Arrow up /></Button>
       </Reveal>
       <CopyEmail className="mt-6 py-2.5 text-ink-soft hover:text-ink" />
     </section>
