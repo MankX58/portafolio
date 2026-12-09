@@ -10,7 +10,7 @@ import { Arrow, Button, Cabin, CableRule, SectionHead, Shot, Station, ext, pic, 
 
 
 // En el celular la captura se acerca a lo que prueba el proyecto. Los que no están aquí tienen de portada una pieza con texto: acercarla la cortaría.
-const focus = { "esman-parfum": "72% 40%", "dilo-con-hechos": "80% 38%" };
+const focus = { "dilo-con-hechos": "80% 38%" };
 
 export default function Home() {
   const { t, lang } = usePrefs();
