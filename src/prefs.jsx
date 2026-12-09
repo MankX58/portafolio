@@ -32,6 +32,8 @@ export function PrefsProvider({ children }) {
 
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
+    // La barra del navegador del celular sigue el tema elegido, no solo el del sistema.
+    for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.content = theme === "dark" ? "#101318" : "#f1efe9";
     save("theme", theme);
   }, [theme]);
 

@@ -4,86 +4,123 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Lenguaje de mapa de metro: neutros fríos y un solo color de línea (cobalto). */
+/* Teleférico: el Metrocable de Medellín se hizo para que la gente de la ladera llegue a la ciudad.
+   De día, concreto claro y la cabina roja; de noche, la ladera oscura con luces de sodio. */
 :root {
-  --paper: #f2f2ef;
-  --surface: #fafaf8;
-  --line: #d6d6d0;
-  --ink: #151515;
-  --ink-soft: #46464a;
-  --ink-faint: #6b6b70;
-  --accent: #1f44d6;
-  --accent-ink: #f7f8ff;
-  --visit: #c9d3fb;
+  --paper: #f1efe9;
+  --surface: #e7e4db;
+  --raised: #f8f7f3;
+  --line: #cfcbbf;
+  --ink: #16181c;
+  --ink-soft: #45474d;
+  --ink-faint: #5f6167;
+  --accent: #cc3a1c;
+  --accent-text: #a92c12;
+  --accent-ink: #ffffff;
+  --bar-h: 0px;
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #111213;
-    --surface: #18191b;
-    --line: #2c2d31;
-    --ink: #ececea;
-    --ink-soft: #b4b4b8;
-    --ink-faint: #8a8a90;
-    --accent: #7d95ff;
-    --accent-ink: #0d1020;
-    --visit: #27305a;
+    --paper: #101318;
+    --surface: #171b22;
+    --raised: #1c212a;
+    --line: #2a303a;
+    --ink: #eeeae2;
+    --ink-soft: #b3b6bd;
+    --ink-faint: #8f939b;
+    --accent: #ffb02e;
+    --accent-text: #ffb02e;
+    --accent-ink: #16120a;
+    color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #111213;
-  --surface: #18191b;
-  --line: #2c2d31;
-  --ink: #ececea;
-  --ink-soft: #b4b4b8;
-  --ink-faint: #8a8a90;
-  --accent: #7d95ff;
-  --accent-ink: #0d1020;
-  --visit: #27305a;
+  --paper: #101318;
+  --surface: #171b22;
+  --raised: #1c212a;
+  --line: #2a303a;
+  --ink: #eeeae2;
+  --ink-soft: #b3b6bd;
+  --ink-faint: #8f939b;
+  --accent: #ffb02e;
+  --accent-text: #ffb02e;
+  --accent-ink: #16120a;
+  color-scheme: dark;
 }
 
 @theme {
   --color-paper: var(--paper);
   --color-surface: var(--surface);
+  --color-raised: var(--raised);
   --color-line: var(--line);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-ink-faint: var(--ink-faint);
   --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
   --color-accent-ink: var(--accent-ink);
-  --color-visit: var(--visit);
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Titulares anchos, como la señalética del metro. */
+/* Letra de señalética: Archivo angosta y muy pesada para titulares; la normal para leer. */
+@utility font-cond {
+  font-stretch: 66%;
+  font-weight: 850;
+  letter-spacing: -0.012em;
+}
+/* Cifras, fechas y años: monoespaciada tabular, solo para datos. */
+@utility font-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+/* Mientras se rehacen las secciones: el titular ancho anterior. */
 @utility font-wide {
-  font-family: var(--font-display);
   font-stretch: 118%;
 }
-@utility font-narrow {
-  font-stretch: 82%;
+/* Columna del sitio: respeta la muesca y los bordes redondeados del celular. */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+  @media (width >= 64rem) {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
 }
 body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 ::selection {
   background: var(--accent);
   color: var(--accent-ink);
 }
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2.5px solid var(--accent);
   outline-offset: 3px;
   border-radius: 6px;
+}
+input[type="range"] {
+  accent-color: var(--accent);
+}
+a,
+button {
+  touch-action: manipulation;
 }
 
 /* Cambio de tema: el nuevo se revela en círculo desde el botón. */
@@ -102,16 +139,6 @@ body {
   to {
     clip-path: circle(150vmax at var(--vt-x) var(--vt-y));
   }
-}
-
-.grain::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.04;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @media (prefers-reduced-motion: reduce) {
