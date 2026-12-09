@@ -1,16 +1,9 @@
-import { useEffect, useRef, useState } from "react";
-import { animate, useInView } from "motion/react";
+import { useState } from "react";
 import { Link } from "react-router";
-import { ArrowRight, ArrowUpRight, Check, Copy } from "@phosphor-icons/react";
+import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import { me } from "../content";
-import { usePrefs } from "../prefs";
 
 export { ext, openExternal, safeUrl } from "../links";
-
-// Antes cada bloque aparecía con la misma animación al hacer scroll. Ahora el contenido está ahí desde el principio.
-export function Reveal({ children, className = "", as: As = "div" }) {
-  return <As className={className}>{children}</As>;
-}
 
 // Titular de sección: el mensaje, sin etiquetas encima.
 export function SectionHead({ title, kicker, className = "" }) {
@@ -19,14 +12,6 @@ export function SectionHead({ title, kicker, className = "" }) {
       <h2 className="font-cond text-[clamp(2.6rem,9vw,5.25rem)] leading-[0.9] text-balance">{title}</h2>
       {kicker && <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-ink-soft text-pretty">{kicker}</p>}
     </div>
-  );
-}
-
-export function Chip({ children, className = "" }) {
-  return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[0.8rem] text-ink-soft ring-1 ring-line ${className}`}>
-      {children}
-    </span>
   );
 }
 
@@ -52,19 +37,6 @@ export function Arrow({ className = "", up = false }) {
   );
 }
 
-export function CountUp({ value }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
-  const [n, setN] = useState(typeof value === "number" ? 0 : value);
-  useEffect(() => {
-    if (!inView || typeof value !== "number") return;
-    const from = value > 1000 ? value - 20 : 0;
-    const c = animate(from, value, { duration: 1.2, ease: "easeOut", onUpdate: (v) => setN(Math.round(v)) });
-    return () => c.stop();
-  }, [inView, value]);
-  return <span ref={ref} className="tabular-nums">{n}</span>;
-}
-
 export function useCopyEmail() {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
@@ -77,19 +49,6 @@ export function useCopyEmail() {
     }
   };
   return [copied, copy];
-}
-
-export function CopyEmail({ className = "" }) {
-  const { t } = usePrefs();
-  const [copied, copy] = useCopyEmail();
-  const Icon = copied ? Check : Copy;
-  return (
-    <button onClick={copy} className={`group inline-flex min-h-11 items-center gap-2 font-data text-sm transition-colors ${className}`}>
-      <span className="underline decoration-current/30 underline-offset-4 group-hover:decoration-current">{me.email}</span>
-      <Icon className="size-4 opacity-70" aria-hidden />
-      <span className="sr-only" aria-live="polite">{copied ? t({ es: "Correo copiado", en: "Email copied" }) : ""}</span>
-    </button>
-  );
 }
 
 // Captura real de un proyecto, sin marco de navegador falso.

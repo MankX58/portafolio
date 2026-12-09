@@ -89,10 +89,6 @@
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
-/* Mientras se rehacen las secciones: el titular ancho anterior. */
-@utility font-wide {
-  font-stretch: 118%;
-}
 /* Columna del sitio: respeta la muesca y los bordes redondeados del celular. */
 @utility wrap {
   margin-inline: auto;
