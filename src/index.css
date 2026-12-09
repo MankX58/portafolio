@@ -149,24 +149,6 @@ button {
   touch-action: manipulation;
 }
 
-/* Cambio de tema: el nuevo se revela en círculo desde el botón. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-::view-transition-new(root) {
-  animation: theme-reveal 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-}
-@keyframes theme-reveal {
-  from {
-    clip-path: circle(0 at var(--vt-x) var(--vt-y));
-  }
-  to {
-    clip-path: circle(150vmax at var(--vt-x) var(--vt-y));
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
