@@ -24,5 +24,11 @@ const cspGuard = {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), cspGuard],
+  // React y el router cambian poco: en su propio archivo quedan en caché aunque cambie el contenido del sitio.
+  build: {
+    rolldownOptions: {
+      output: { codeSplitting: { groups: [{ name: "react", test: /node_modules[\/](react|react-dom|scheduler|react-router)[\/]/ }] } },
+    },
+  },
   preview: { headers },
 });

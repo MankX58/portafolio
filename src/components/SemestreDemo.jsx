@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { Link } from "react-router";
 import { Minus, Plus } from "@phosphor-icons/react";
 import { usePrefs } from "../prefs";
@@ -57,10 +57,10 @@ export default function SemestreDemo({ bare = false }) {
         </div>
         <div role="status">
           <p className="text-xs text-ink-faint">{t({ es: "Necesitas en el final", en: "You need on the final" })}</p>
-          <motion.p key={shown} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
+          <m.p key={shown} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
             className={`mt-1 font-data text-3xl font-medium leading-none tracking-tight ${verdict.tone}`}>
             {shown}
-          </motion.p>
+          </m.p>
           <p className={`mt-1.5 text-xs font-semibold ${verdict.tone}`}>{verdict.text}</p>
         </div>
         {/* La nota que necesitas, sobre la escala de 0 a 5. */}

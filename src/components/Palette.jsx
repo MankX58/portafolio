@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useNavigate } from "react-router";
 import { me, projects } from "../content";
 import { usePrefs } from "../prefs";
@@ -42,9 +42,9 @@ export default function Palette({ close }) {
   };
 
   return (
-    <motion.div className="fixed inset-0 z-[80] grid place-items-start justify-center bg-ink/40 px-4 pt-[15vh]"
+    <m.div className="fixed inset-0 z-[80] grid place-items-start justify-center bg-ink/40 px-4 pt-[15vh]"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} onMouseDown={close}>
-      <motion.div role="dialog" aria-modal="true" aria-label={t({ es: "Buscar", en: "Search" })}
+      <m.div role="dialog" aria-modal="true" aria-label={t({ es: "Buscar", en: "Search" })}
         className="w-full max-w-lg overflow-hidden rounded-2xl bg-raised shadow-[0_24px_60px_-24px_rgb(0_0_0/0.45)] ring-1 ring-line"
         initial={{ y: -10 }} animate={{ y: 0 }} exit={{ y: -10 }} transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
         onMouseDown={(e) => e.stopPropagation()} onKeyDown={onKey}>
@@ -64,7 +64,7 @@ export default function Palette({ close }) {
           ))}
           {!list.length && <li className="px-3 py-6 text-center text-sm text-ink-faint">{t({ es: `No encontré «${q}». Prueba con el nombre de un proyecto, «CV» o «correo».`, en: `No match for “${q}”. Try a project name, “CV” or “email”.` })}</li>}
         </ul>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }

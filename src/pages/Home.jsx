@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { Link } from "react-router";
 import { FilePdf, Graph, Plus } from "@phosphor-icons/react";
 import { certs, facts, me, principles, projects, skills, timeline } from "../content";
@@ -109,11 +109,11 @@ function Stations() {
         ))}
       </ol>
       {geo && (
-        <motion.span aria-hidden className="pointer-events-none absolute" style={{ left: geo.a.x - 10, top: geo.a.y }}
+        <m.span aria-hidden className="pointer-events-none absolute" style={{ left: geo.a.x - 10, top: geo.a.y }}
           initial={reduce ? false : { x: 0, y: 0 }} animate={{ x: geo.b.x - geo.a.x, y: geo.b.y - geo.a.y }}
           transition={{ delay: 0.5, duration: 1.8, ease: [0.45, 0, 0.15, 1] }}>
           <Cabin />
-        </motion.span>
+        </m.span>
       )}
     </div>
   );

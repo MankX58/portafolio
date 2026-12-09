@@ -1,5 +1,5 @@
 import { createContext, lazy, Suspense, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { AnimatePresence, m, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { Link, matchPath, useLocation, useNavigationType } from "react-router";
 import { ArrowRight, ArrowUpRight, DownloadSimple, FilePdf, List, MagnifyingGlass, Moon, PaperPlaneTilt, Sun, X } from "@phosphor-icons/react";
 import { me, projects } from "../content";
@@ -163,9 +163,9 @@ function Rail() {
     <div aria-hidden className="pointer-events-none relative h-3 overflow-x-clip">
       <span className="absolute inset-x-0 top-0 h-[1.5px] bg-ink/85" />
       <div className="absolute inset-y-0 left-3 right-6">
-        <motion.div className="h-full w-full" style={{ x }}>
+        <m.div className="h-full w-full" style={{ x }}>
           <Cabin className="-mt-px h-[14px] w-[13px]" />
-        </motion.div>
+        </m.div>
       </div>
     </div>
   );
@@ -179,9 +179,9 @@ function Toggles() {
         <span className="font-data text-xs font-medium">{lang === "es" ? "EN" : "ES"}</span>
       </IconBtn>
       <IconBtn onClick={toggleTheme} label={t({ es: "Cambiar tema", en: "Toggle theme" })}>
-        <motion.span key={theme} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} className="grid">
+        <m.span key={theme} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} className="grid">
           {theme === "dark" ? <Sun className="size-[18px]" aria-hidden /> : <Moon className="size-[18px]" aria-hidden />}
-        </motion.span>
+        </m.span>
       </IconBtn>
     </>
   );
@@ -272,10 +272,10 @@ function Sheet({ open, onClose, title, children }) {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div key="sheet" className="fixed inset-0 z-[70] flex items-end justify-center lg:items-center lg:p-6"
+        <m.div key="sheet" className="fixed inset-0 z-[70] flex items-end justify-center lg:items-center lg:p-6"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
           <div className="absolute inset-0 bg-ink/45" onClick={onClose} aria-hidden />
-          <motion.div ref={panel} role="dialog" aria-modal="true" aria-label={t(title)}
+          <m.div ref={panel} role="dialog" aria-modal="true" aria-label={t(title)}
             className="relative max-h-[88dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-[1.5rem] bg-raised px-5 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] ring-1 ring-line lg:rounded-[1.5rem] lg:pb-6"
             initial={desk ? { y: 16, opacity: 0 } : { y: "100%" }} animate={{ y: 0, opacity: 1 }} exit={desk ? { y: 16, opacity: 0 } : { y: "100%" }}
             transition={{ type: "tween", duration: 0.3, ease: [0.16, 1, 0.3, 1] }}>
@@ -288,8 +288,8 @@ function Sheet({ open, onClose, title, children }) {
               </button>
             </div>
             {children}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );
