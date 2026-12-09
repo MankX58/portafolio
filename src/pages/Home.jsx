@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { m, useReducedMotion } from "motion/react";
+import { m, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { Link } from "react-router";
 import { FilePdf, Graph } from "@phosphor-icons/react";
 import { certs, facts, me, principles, projects, skills, timeline } from "../content";
@@ -366,20 +366,53 @@ function About() {
   );
 }
 
-// Trayectoria como cable vertical con sus estaciones. Quieto: se lee, no se anima.
+// Trayectoria como cable vertical con sus estaciones. Al bajar, el cable se pinta hasta la mitad de la
+// pantalla, la cabina se desliza con él y cada estación que alcanza se enciende con un pulso.
 function Journey() {
   const { t } = usePrefs();
   const [showCerts, setShowCerts] = useState(false);
+  const reduce = useReducedMotion();
+  const list = useRef(null);
+  const cable = useRef(null);
+  const { scrollYProgress } = useScroll({ target: cable, offset: ["start center", "end center"] });
+  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: 0.0005 });
+  const progress = reduce ? scrollYProgress : smooth;
+  const y = useTransform(progress, (v) => `${v * 100}%`);
+  // Dónde cae el centro de cada estación sobre el cable (0 a 1); se vuelve a medir si cambia el alto.
+  const [marks, setMarks] = useState([]);
+  const [reached, setReached] = useState(0);
+  useLayoutEffect(() => {
+    const ol = list.current, c = cable.current;
+    const measure = () => setMarks([...ol.querySelectorAll(":scope > li")].map((li) => (li.offsetTop + 13 - c.offsetTop) / c.offsetHeight));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(ol);
+    return () => ro.disconnect();
+  }, []);
+  const count = (v) => marks.filter((at) => v >= at).length;
+  useMotionValueEvent(progress, "change", (v) => setReached(count(v)));
+  useEffect(() => setReached(count(progress.get())), [marks]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div id="trayectoria" className="mt-20 sm:mt-28">
       <h3 className="font-cond text-[clamp(2.4rem,8vw,4rem)] leading-[0.9]">{t({ es: "Trayectoria", en: "Journey" })}</h3>
       <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-ink-soft">{t({ es: "De la estación más reciente a la primera.", en: "From the latest station back to the first." })}</p>
 
-      <ol className="relative mt-10 sm:ml-[9.5rem]">
-        <span aria-hidden className="absolute left-[6.25px] top-2 bottom-2 w-[1.5px] bg-ink/85" />
+      <ol ref={list} className="relative mt-10 sm:ml-[9.5rem]">
+        <span ref={cable} aria-hidden className="absolute left-[6.25px] top-2 bottom-2 w-[1.5px] bg-ink/85">
+          <m.span className="absolute inset-y-0 -left-[0.75px] w-[3px] origin-top rounded-full bg-trail shadow-[0_0_10px_var(--trail)] [transform:scaleY(0)]" style={{ scaleY: progress }} />
+          <m.span className="absolute inset-0 z-10" style={{ y }}>
+            <Cabin grip={false} tone="var(--trail)" className="absolute -left-[9.25px] -top-[14.5px] drop-shadow-[0_0_6px_var(--trail)]" />
+          </m.span>
+        </span>
         {timeline.map((e, i) => (
           <li key={i} className="relative pb-10 pl-10 last:pb-0">
-            <span className="absolute left-0 top-1.5"><Station on={e.highlight} /></span>
+            <span className="absolute left-0 top-1.5">
+              <Station on={e.highlight} lit={i < reached} />
+              {i === reached - 1 && (
+                <m.span aria-hidden className="absolute inset-0 rounded-full border-2 border-trail"
+                  initial={{ scale: 1, opacity: 0.9 }} animate={{ scale: 2.8, opacity: 0 }} transition={{ duration: 0.9, ease: "easeOut" }} />
+              )}
+            </span>
             <p className="font-data text-sm text-ink-soft sm:absolute sm:-left-[9.5rem] sm:top-1 sm:w-28 sm:text-right">{t(e.when)}</p>
             <h4 className="mt-1 text-xl font-bold leading-snug tracking-tight sm:mt-0">{t(e.title)}</h4>
             <p className="text-[0.95rem] font-semibold text-ink-soft">{t(e.org)}</p>

@@ -96,20 +96,21 @@ export function Mark({ className = "size-8" }) {
 }
 
 // La cabina sola, colgando de su brazo. El punto de enganche queda arriba al centro.
-export function Cabin({ className = "", title }) {
+// `grip={false}`: sin el brazo que la cuelga, para cuando corre sobre un cable vertical.
+export function Cabin({ className = "", title, tone = "var(--accent)", grip = true }) {
   return (
     <svg viewBox="0 0 20 22" className={`h-[22px] w-5 ${className}`} aria-hidden={!title} role={title ? "img" : undefined}>
       {title && <title>{title}</title>}
-      <path d="M10 0v8" stroke="var(--ink)" strokeWidth="2" />
-      <rect x="1" y="8" width="18" height="13" rx="3.5" fill="var(--accent)" />
+      {grip && <path d="M10 0v8" stroke="var(--ink)" strokeWidth="2" />}
+      <rect x="1" y="8" width="18" height="13" rx="3.5" fill={tone} />
       <rect x="4.5" y="11" width="11" height="4" rx="1" fill="var(--paper)" opacity="0.85" />
     </svg>
   );
 }
 
-// Estación: anillo sobre el cable.
-export function Station({ className = "", on = false }) {
-  return <span aria-hidden className={`block size-3.5 shrink-0 rounded-full border-[3px] border-ink ${on ? "bg-accent" : "bg-paper"} ${className}`} />;
+// Estación: anillo sobre el cable. `lit`: la cabina ya pasó por ella.
+export function Station({ className = "", on = false, lit = false }) {
+  return <span aria-hidden className={`block size-3.5 shrink-0 rounded-full border-[3px] transition-colors duration-300 ${lit ? "border-trail" : "border-ink"} ${on ? "bg-accent" : "bg-paper"} ${className}`} />;
 }
 
 // Separador: una estación y el cable que sigue hasta el borde. Opcionalmente un dato al final.

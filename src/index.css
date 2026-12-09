@@ -34,6 +34,7 @@
   --accent: #cc3a1c;
   --accent-text: #a92c12;
   --accent-ink: #ffffff;
+  --trail: #cc3a1c;
   --bar-h: 0px;
   color-scheme: light;
 }
@@ -49,6 +50,7 @@
     --accent: #ffb02e;
     --accent-text: #ffb02e;
     --accent-ink: #16120a;
+  --trail: #f4cf8a;
     color-scheme: dark;
   }
 }
@@ -63,6 +65,7 @@
   --accent: #ffb02e;
   --accent-text: #ffb02e;
   --accent-ink: #16120a;
+  --trail: #f4cf8a;
   color-scheme: dark;
 }
 
@@ -77,6 +80,7 @@
   --color-accent: var(--accent);
   --color-accent-text: var(--accent-text);
   --color-accent-ink: var(--accent-ink);
+  --color-trail: var(--trail);
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
