@@ -72,7 +72,7 @@ export default function Project() {
         </div>
       </header>
 
-      {p.image && <Shot src={p.image} alt={`${p.name}: ${t({ es: "pantalla principal", en: "main screen" })}`} className="mt-10 lg:mt-12" />}
+      {p.image && <Shot src={p.image} sizes="(min-width: 1280px) 1200px, 100vw" alt={`${p.name}: ${t({ es: "pantalla principal", en: "main screen" })}`} className="mt-10 lg:mt-12" />}
 
       {p.metrics && (
         <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-y border-line py-8 sm:grid-cols-4">
@@ -142,7 +142,7 @@ export default function Project() {
             <Block id="pantallas" title={t({ es: "Más pantallas", en: "More screens" })}>
               <div className="grid gap-4">
                 {p.gallery.map((src, k) => (
-                  <Shot key={src} src={src} contain ratio="h-auto"
+                  <Shot key={src} src={src} contain ratio="h-auto" sizes="(min-width: 1024px) 768px, 100vw"
                     alt={t({ es: `${p.name}: pantalla ${k + 1} de ${p.gallery.length}`, en: `${p.name}: screen ${k + 1} of ${p.gallery.length}` })} />
                 ))}
               </div>

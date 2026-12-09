@@ -7,7 +7,7 @@ import { usePrefs } from "../prefs";
 import ContactList from "../components/ContactList";
 import SemestreDemo from "../components/SemestreDemo";
 import { useSheet } from "../components/Layout";
-import { Arrow, Button, Cabin, CableRule, SectionHead, Shot, Station, ext, safeUrl } from "../components/ui";
+import { Arrow, Button, Cabin, CableRule, SectionHead, Shot, Station, ext, pic, safeUrl } from "../components/ui";
 
 
 // En el celular la captura se acerca a lo que prueba el proyecto. Mis Finanzas y Mi Semestre no: mostrarían datos personales más grandes.
@@ -33,7 +33,7 @@ function Hero() {
   return (
     <section className="wrap pt-8 pb-6 sm:pt-12 lg:pt-16 lg:pb-12">
       <div className="flex items-center gap-3.5">
-        <img src="/manuel.jpg" alt="" width="56" height="56" className="size-14 shrink-0 rounded-2xl object-cover object-[50%_28%]" />
+        <img {...pic("/manuel.jpg", "56px")} alt="" className="size-14 shrink-0 rounded-2xl object-cover object-[50%_28%]" />
         <div className="min-w-0 leading-snug">
           <p className="text-lg font-semibold tracking-tight">{me.name}</p>
           <p className="text-[0.95rem] text-ink-soft">{t(me.role)}, {t(me.location)}</p>
@@ -143,7 +143,8 @@ function Featured({ p, lead }) {
   const demo = p.slug === "mi-semestre";
   const shot = (
     <Link to={caseUrl(p)} tabIndex={-1} aria-hidden className="group block">
-      <Shot src={p.image} focus={focus[p.slug]} hover ratio="aspect-[4/3] sm:aspect-[16/10]" />
+      <Shot src={p.image} focus={focus[p.slug]} hover ratio="aspect-[4/3] sm:aspect-[16/10]"
+        sizes={focus[p.slug] ? "(min-width: 1024px) 720px, 165vw" : "(min-width: 1024px) 720px, 100vw"} />
     </Link>
   );
   return (
@@ -215,7 +216,7 @@ function Work() {
           {rest.map((p) => (
             <li key={p.slug} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-t border-line py-5 sm:grid-cols-[9rem_minmax(0,1fr)]">
               <Link to={caseUrl(p)} tabIndex={-1} aria-hidden className="group block self-start">
-                <Shot src={p.thumb ?? p.image} ratio="aspect-[4/3]" hover />
+                <Shot src={p.thumb ?? p.image} ratio="aspect-[4/3]" sizes="(min-width: 640px) 320px, 40vw" hover />
               </Link>
               <div className="min-w-0">
                 <h4 className="text-xl font-bold leading-tight tracking-tight">
@@ -320,7 +321,7 @@ function SkillMatches({ active, refs, compact = false }) {
           const body = (
             <>
               {p.thumb ?? p.image ? (
-                <img src={p.thumb ?? p.image} alt="" loading="lazy" className={`shrink-0 rounded-lg object-cover object-top ring-1 ring-line transition-opacity duration-300 ${compact ? "h-10 w-16" : "h-12 w-20"} ${on ? "" : "opacity-35 grayscale"}`} />
+                <img {...pic(p.thumb ?? p.image, "80px")} alt="" loading="lazy" className={`shrink-0 rounded-lg object-cover object-top ring-1 ring-line transition-opacity duration-300 ${compact ? "h-10 w-16" : "h-12 w-20"} ${on ? "" : "opacity-35 grayscale"}`} />
               ) : (
                 <span className={`grid shrink-0 place-items-center rounded-lg ring-1 ring-line ${compact ? "h-10 w-16" : "h-12 w-20"}`}><Graph className="size-6 text-accent-text" aria-hidden /></span>
               )}
@@ -355,7 +356,7 @@ function About() {
     <section id="sobre-mi" className="wrap py-16 sm:py-24 lg:py-32">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
         <figure className="lg:sticky lg:top-24 lg:self-start">
-          <img src="/manuel.jpg" alt="" loading="lazy" decoding="async" width="480" height="600"
+          <img {...pic("/manuel.jpg", "(min-width: 1024px) 384px, 240px")} alt="" loading="lazy" decoding="async"
             className="aspect-[4/5] w-full max-w-[15rem] rounded-2xl object-cover object-[50%_25%] sm:max-w-xs lg:max-w-sm" />
           <figcaption className="mt-4 text-[0.95rem] text-ink-soft">{t(me.offscreen)}</figcaption>
         </figure>
