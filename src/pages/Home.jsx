@@ -232,57 +232,65 @@ function Work() {
   );
 }
 
-// Explorador: eliges una tecnología y se iluminan los proyectos donde se puede comprobar.
-// En móvil los resultados se abren justo debajo del grupo tocado; en PC van en la columna derecha.
+// Explorador: eliges una tecnología y aparecen los proyectos donde se puede comprobar.
+// En el celular el resultado se abre debajo del grupo tocado; en PC va fijo en la columna derecha.
 function Skills() {
   const { t } = usePrefs();
   const all = skills.flatMap((g) => g.items);
-  const [active, setActive] = useState(all[0][0]);
-  const refs = all.find(([name]) => name === active)[1];
+  const [active, setActive] = useState(null);
+  const refs = active ? all.find(([name]) => name === active)[1] : [];
+  // Al abrir el resultado en otro grupo, el botón tocado no se mueve de debajo del dedo.
+  const anchor = useRef(null);
+  useLayoutEffect(() => {
+    if (!anchor.current) return;
+    const { el, top } = anchor.current;
+    anchor.current = null;
+    window.scrollBy({ top: el.getBoundingClientRect().top - top, behavior: "instant" });
+  }, [active]);
+  const pick = (name, e) => {
+    anchor.current = { el: e.currentTarget, top: e.currentTarget.getBoundingClientRect().top };
+    setActive((a) => (a === name ? null : name));
+  };
 
   return (
     <section id="habilidades" className="border-y border-line bg-surface">
-      <div className={`${wrap} py-16 sm:py-32`}>
+      <div className="wrap py-16 sm:py-24 lg:py-32">
         <SectionHead title={t({ es: "Habilidades, con pruebas", en: "Skills, with receipts" })}
           kicker={t({
             es: `${all.length} tecnologías. Elige una y mira en qué proyectos la usé.`,
             en: `${all.length} technologies. Pick one and see which projects use it.`,
           })} />
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
-          <Reveal className="space-y-6 sm:space-y-8">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14">
+          <div className="space-y-7 sm:space-y-9">
             {skills.map((g) => (
               <div key={g.group.es}>
-                <h3 className="mb-2.5 text-sm font-bold sm:mb-3">{t(g.group)}</h3>
-                <div className="flex flex-wrap gap-1.5 sm:gap-2" role="group" aria-label={t(g.group)}>
-                  {g.items.map(([name, used]) => {
+                <h3 className="mb-3 text-[0.95rem] font-bold">{t(g.group)}</h3>
+                <div className="flex flex-wrap gap-2" role="group" aria-label={t(g.group)}>
+                  {g.items.map(([name]) => {
                     const on = name === active;
                     return (
-                      <button key={name} onClick={() => setActive(name)} aria-pressed={on}
-                        className={`group inline-flex items-center gap-1.5 rounded-full py-2 pl-3.5 pr-1.5 text-[13px] font-semibold sm:gap-2 sm:pl-4 sm:pr-2 sm:text-sm transition-[background-color,color,box-shadow] duration-200 active:scale-[0.98] ${on ? "bg-accent text-accent-ink" : "bg-paper text-ink ring-1 ring-line hover:ring-ink-faint"}`}>
+                      <button key={name} type="button" onClick={(e) => pick(name, e)} aria-pressed={on}
+                        className={`min-h-11 rounded-full px-4 text-[0.95rem] font-semibold transition-[background-color,color,box-shadow,transform] duration-200 active:scale-[0.97] ${on ? "bg-ink text-paper" : "bg-paper text-ink ring-1 ring-line hover:ring-ink"}`}>
                         {name}
-                        <span className={`grid h-5 min-w-5 place-items-center rounded-full px-1 font-mono text-[11px] sm:h-6 sm:min-w-6 sm:px-1.5 sm:text-xs ${on ? "bg-accent-ink/15" : "bg-surface text-ink-faint ring-1 ring-line"}`}>
-                          {used.length}
-                        </span>
                       </button>
                     );
                   })}
                 </div>
                 {g.items.some(([name]) => name === active) && (
-                  <motion.div key={active} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}
-                    className="mt-3 rounded-2xl bg-paper p-3 ring-1 ring-accent/50 lg:hidden">
+                  <div className="mt-3 rounded-2xl bg-paper p-3 ring-1 ring-line lg:hidden">
                     <SkillMatches active={active} refs={refs} compact />
-                  </motion.div>
+                  </div>
                 )}
               </div>
             ))}
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.1} className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
+          <div className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
             <SkillMatches active={active} refs={refs} />
-          </Reveal>
+          </div>
         </div>
-        <div className="mt-10 space-y-2 border-t border-line pt-6 text-sm text-ink-soft">
+        <div className="mt-10 space-y-2 border-t border-line pt-6 text-[0.95rem] text-ink-soft">
           <p><span className="font-semibold text-ink">{t({ es: "Idiomas", en: "Languages" })}:</span> {t({ es: "español nativo, inglés B2", en: "Spanish (native), English B2" })}</p>
           <p><span className="font-semibold text-ink">{t({ es: "Aprendiendo ahora", en: "Learning now" })}:</span> {t({ es: "testing con Jest y React Testing Library, AWS", en: "testing with Jest and React Testing Library, AWS" })}</p>
         </div>
@@ -291,37 +299,48 @@ function Skills() {
   );
 }
 
-// compact: panel móvil, solo los proyectos que usan la tecnología. Sin compact: todos, atenuando los que no.
+// compact: panel del celular, solo los proyectos que usan la tecnología.
+// Sin compact (PC): todos; los que no la usan quedan en gris (con contraste AA) y dejan de ser enlaces.
 function SkillMatches({ active, refs, compact = false }) {
   const { t } = usePrefs();
   const list = compact ? projects.filter((p) => refs.includes(p.slug)) : projects;
   return (
     <>
-      <p className={compact ? "mb-2 px-1 text-sm text-ink-soft" : "mb-4 text-ink-soft"} aria-live="polite">
-        <span className={`font-extrabold text-ink ${compact ? "" : "font-wide text-2xl"}`}>{active}</span>
-        <span className="ml-2">
-          {t({ es: `en ${refs.length} de ${projects.length} proyectos`, en: `in ${refs.length} of ${projects.length} projects` })}
-        </span>
+      <p className={compact ? "mb-2 px-1 text-[0.95rem] text-ink-soft" : "mb-4 min-h-8 text-ink-soft"} aria-live="polite">
+        {active ? (
+          <>
+            <span className={`font-bold text-ink ${compact ? "" : "font-cond text-[1.75rem] leading-none"}`}>{active}</span>
+            <span className="ml-2">{t({ es: `en ${refs.length} de ${projects.length} proyectos`, en: `in ${refs.length} of ${projects.length} projects` })}</span>
+          </>
+        ) : t({ es: `Los ${projects.length} proyectos. Elige una tecnología para ver dónde la usé.`, en: `All ${projects.length} projects. Pick a technology to see where I used it.` })}
       </p>
       <ul className={`grid grid-cols-1 ${compact ? "gap-1" : "gap-2"}`}>
         {list.map((p) => {
-          const on = refs.includes(p.slug);
+          const on = !active || refs.includes(p.slug);
+          const body = (
+            <>
+              {p.thumb ?? p.image ? (
+                <img src={p.thumb ?? p.image} alt="" loading="lazy" className={`shrink-0 rounded-lg object-cover object-top ring-1 ring-line transition-opacity duration-300 ${compact ? "h-10 w-16" : "h-12 w-20"} ${on ? "" : "opacity-35 grayscale"}`} />
+              ) : (
+                <span className={`grid shrink-0 place-items-center rounded-lg ring-1 ring-line ${compact ? "h-10 w-16" : "h-12 w-20"}`}><Graph className="size-6 text-accent-text" aria-hidden /></span>
+              )}
+              <span className="min-w-0 flex-1">
+                <span className={`block font-semibold ${on ? "" : "text-ink-faint"}`}>{p.name}</span>
+                <span className={`block truncate text-sm ${on ? "text-ink-soft" : "text-ink-faint"}`}>{t(p.kind)}</span>
+              </span>
+            </>
+          );
+          const row = `flex items-center rounded-xl ${compact ? "min-h-12 gap-3 p-1.5 pr-2" : "gap-4 p-2 pr-4"}`;
           return (
-            <motion.li key={p.slug} layout={!compact} animate={{ opacity: on ? 1 : 0.38 }} transition={{ duration: 0.25 }}>
-              <Link to={`/proyectos/${p.slug}`} tabIndex={on ? 0 : -1}
-                className={`group flex items-center rounded-xl transition-[background-color,box-shadow] duration-200 ${compact ? "gap-3 p-1.5 pr-2 hover:bg-surface" : `gap-4 p-2 pr-4 ${on ? "bg-paper ring-1 ring-accent/60 hover:ring-accent" : "grayscale"}`}`}>
-                {p.thumb ?? p.image ? (
-                  <img src={p.thumb ?? p.image} alt="" loading="lazy" className={`shrink-0 rounded-lg object-cover object-top ring-1 ring-line ${compact ? "h-10 w-16" : "h-12 w-20"}`} />
-                ) : (
-                  <span className={`grid shrink-0 place-items-center rounded-lg bg-accent/10 ring-1 ring-line ${compact ? "h-10 w-16" : "h-12 w-20"}`}><Graph className="size-6 text-accent" aria-hidden /></span>
-                )}
-                <span className="min-w-0 flex-1">
-                  <span className="block font-semibold">{p.name}</span>
-                  <span className="block truncate text-sm text-ink-faint">{t(p.kind)}</span>
-                </span>
-                {on && <Arrow className="shrink-0 text-accent" />}
-              </Link>
-            </motion.li>
+            <li key={p.slug}>
+              {on ? (
+                <Link to={`/proyectos/${p.slug}`} className={`group ${row} transition-[background-color,box-shadow] duration-200 hover:bg-paper ${compact ? "" : "bg-paper/60 ring-1 ring-line hover:ring-ink"}`}>
+                  {body} <Arrow className="text-ink-soft" />
+                </Link>
+              ) : (
+                <div className={row}>{body}</div>
+              )}
+            </li>
           );
         })}
       </ul>
